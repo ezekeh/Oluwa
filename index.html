@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oluwatosin David-Sat | Teen &amp; Youth Development Coach, Mentor, Speaker, Author</title>
   <meta name="description" content="Teen &amp; youth development, mentorship, purpose and social impact. Helping teenagers discover who they are, why they matter and where they are going.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322093a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EOD%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,136 +21,18 @@
     imagesrcset="assets/hero/hero-mobile-600.avif 600w, assets/hero/hero-mobile-900.avif 900w, assets/hero/hero-mobile-max.avif 1193w"
     imagesizes="100vw">
 
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__site)document.documentElement.classList.remove('js')},2500);</script>
+
   <style>
-    :root {
-      --black: #000;
-      --white: #fff;
-      --plum-950: #14051f;
-      --plum-900: #22093a;
-      --plum-800: #3a1361;
-      --lilac: #b48cff;
-      --nav-h: clamp(64px, 13vh, 92px);
-      --gutter: clamp(14px, 1.6vw, 30px);
-      --radius: clamp(18px, 1.5vw, 28px);
-      --edge: calc(var(--gutter) + clamp(8px, 1.6vw, 30px)); /* left edge shared with the logo */
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    img, video { display: block; max-width: 100%; }
-    :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
-
-    /* ───────────── Navigation ───────────── */
-    .nav {
-      position: sticky; top: 0; z-index: 50;
-      height: var(--nav-h);
-      display: flex; align-items: center; gap: 32px;
-      padding: 0 calc(var(--gutter) + clamp(8px, 1.6vw, 30px));
-      background: var(--black);
-    }
-    .brand {
-      font-weight: 600;
-      font-size: clamp(16px, 1.3vw, 24px);
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .nav-main { flex: 1; display: flex; justify-content: center; }
-    .menu {
-      display: flex; align-items: center;
-      gap: clamp(20px, 2.4vw, 46px);
-      list-style: none;
-    }
-    .menu > li { position: relative; }
-    .menu-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 12px 0;
-      font-size: 17px; font-weight: 600;
-      transition: opacity .2s;
-    }
-    .menu-link svg { width: 14px; height: 14px; transition: transform .25s ease; }
-    .menu > li:hover .menu-link svg,
-    .menu > li:focus-within .menu-link svg { transform: rotate(180deg); }
-
-    .dropdown {
-      position: absolute; top: 100%; left: -16px;
-      min-width: 250px; padding: 8px;
-      list-style: none;
-      background: #111013;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.55);
-      opacity: 0; visibility: hidden; transform: translateY(8px);
-      transition: opacity .2s ease, transform .2s ease, visibility .2s;
-    }
-    .menu > li:hover .dropdown,
-    .menu > li:focus-within .dropdown { opacity: 1; visibility: visible; transform: none; }
-    .dropdown a {
-      display: block; padding: 11px 14px; border-radius: 10px;
-      font-size: 15px; font-weight: 500; color: rgba(255,255,255,.8);
-      transition: background .15s, color .15s;
-    }
-    .dropdown a:hover { background: rgba(255,255,255,.08); color: var(--white); }
-
-    .nav-actions { display: flex; align-items: center; gap: clamp(18px, 1.8vw, 34px); }
-    .icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; transition: background .2s; }
-    .icon-btn:hover { background: rgba(255,255,255,.1); }
-    .icon-btn svg { width: 24px; height: 24px; }
-    .text-link { font-size: 17px; font-weight: 600; white-space: nowrap; }
-    .text-link:hover, .menu-link:hover { opacity: .75; }
-
-    .pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      height: min(58px, calc(var(--nav-h) - 24px)); padding: 0 26px;
-      border-radius: 999px;
-      background: var(--white); color: var(--black);
-      font-size: 17px; font-weight: 600; white-space: nowrap;
-      transition: transform .2s ease, background .2s ease;
-    }
-    .pill:hover { transform: translateY(-1px); background: #efe6fb; }
-
-    .burger { display: none; }
-
-    /* Mobile menu panel */
-    .mobile-menu {
-      position: fixed; inset: var(--nav-h) 0 0; z-index: 49;
-      padding: 12px calc(var(--gutter) + 12px) 40px;
-      background: var(--black);
-      overflow-y: auto;
-      opacity: 0; visibility: hidden; transform: translateY(-8px);
-      transition: opacity .25s ease, transform .25s ease, visibility .25s;
-    }
-    .mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
-    .mobile-menu h3 {
-      margin: 26px 0 8px;
-      font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(255,255,255,.5);
-    }
-    .mobile-menu a:not(.pill) {
-      display: block; padding: 10px 0;
-      font-size: 22px; font-weight: 500; letter-spacing: -.02em;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .mobile-menu .pill { margin-top: 32px; width: 100%; }
-
     /* ───────────── Hero ───────────── */
     .hero { padding: 0 var(--gutter) var(--gutter); }
-
     .hero-card {
       position: relative; isolation: isolate; overflow: hidden;
-      /* Exactly one screen tall: nav + hero fit without scrolling */
-      height: calc(100vh - var(--nav-h) - var(--gutter));
-      height: calc(100svh - var(--nav-h) - var(--gutter));
-      min-height: 440px;
+      /* Exactly one screen tall: launch bar + nav + hero fit without scrolling */
+      height: calc(100vh - var(--chrome));
+      height: calc(100svh - var(--chrome));
+      min-height: 400px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;
@@ -157,7 +41,6 @@
       border-radius: var(--radius);
       background: var(--plum-900);
     }
-    /* Photo layer sits behind the content and takes no grid cells */
     .hero-card > picture { position: absolute; inset: 0; z-index: -2; }
     .hero-bg {
       position: absolute; inset: 0; z-index: -2;
@@ -168,36 +51,26 @@
     .hero-shade {
       position: absolute; inset: 0; z-index: -1;
       background:
-        linear-gradient(to top,
-          rgba(20, 5, 31, .94) 0%,
-          rgba(34, 9, 58, .72) 18%,
-          rgba(58, 19, 97, .32) 38%,
-          rgba(58, 19, 97, 0) 58%),
-        linear-gradient(to right,
-          rgba(16, 4, 26, .62) 0%,
-          rgba(16, 4, 26, .28) 30%,
-          rgba(16, 4, 26, 0) 46%);
+        linear-gradient(to top, rgba(20,5,31,.94) 0%, rgba(34,9,58,.72) 18%, rgba(58,19,97,.32) 38%, rgba(58,19,97,0) 58%),
+        linear-gradient(to right, rgba(16,4,26,.62) 0%, rgba(16,4,26,.28) 30%, rgba(16,4,26,0) 46%);
     }
-
     .hero-copy { max-width: 820px; }
     .hero-title {
       font-weight: 500;
-      font-size: clamp(36px, min(4.6vw, 9vh), 92px);
+      font-size: clamp(36px, min(4.6vw, 8.6vh), 92px);
       line-height: .93;
       letter-spacing: -.055em;
     }
     .hero-title span { display: block; }
     .hero-sub {
-      margin-top: clamp(14px, min(3.2vw, 4.5vh), 60px);
+      margin-top: clamp(14px, min(3.2vw, 4.2vh), 60px);
       max-width: 32ch;
       font-size: clamp(16px, min(1.55vw, 3vh), 28px);
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -.01em;
+      font-weight: 500; line-height: 1.3; letter-spacing: -.01em;
       color: rgba(255,255,255,.94);
     }
     .hero-cta {
-      margin-top: clamp(16px, min(3.4vw, 5vh), 64px);
+      margin-top: clamp(16px, min(3.4vw, 4.6vh), 64px);
       height: clamp(46px, min(4.3vw, 8.5vh), 80px);
       padding: 0 clamp(24px, 2.6vw, 48px);
       font-size: clamp(16px, min(1.25vw, 2.6vh), 22px);
@@ -206,7 +79,7 @@
     /* Event / video card */
     .event {
       display: block;
-      width: clamp(280px, min(31vw, calc((100vh - 200px) * 1.5)), 600px);
+      width: clamp(280px, min(31vw, calc((100vh - 220px) * 1.5)), 600px);
       color: var(--white); text-align: left;
     }
     .event-label {
@@ -215,226 +88,91 @@
       font-size: clamp(14px, 1.1vw, 20px); font-weight: 500;
       text-transform: uppercase; letter-spacing: .01em;
     }
-    .dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--lilac);
-      box-shadow: 0 0 0 0 rgba(180,140,255,.7);
-      animation: pulse 2.2s ease-out infinite;
-    }
-    @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(180,140,255,.7); }
-      70%  { box-shadow: 0 0 0 10px rgba(180,140,255,0); }
-      100% { box-shadow: 0 0 0 0 rgba(180,140,255,0); }
-    }
     .event-media {
-      display: block;
-      position: relative; overflow: hidden;
+      display: block; position: relative; overflow: hidden;
       aspect-ratio: 16 / 9;
       border-radius: clamp(12px, 1vw, 18px);
       background: var(--plum-950);
       box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
     }
     .event-media video {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 50% 0%; /* crop the clip's burned-in bottom logo */
-      transition: transform .8s cubic-bezier(.2,.7,.2,1);
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 0%;
+      transition: transform .8s var(--ease);
     }
     .event:hover .event-media video { transform: scale(1.04); }
     .event-media::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top right,
-        rgba(10, 3, 18, .82) 0%,
-        rgba(10, 3, 18, .35) 45%,
-        rgba(10, 3, 18, 0) 72%);
+      background: linear-gradient(to top right, rgba(10,3,18,.82) 0%, rgba(10,3,18,.35) 45%, rgba(10,3,18,0) 72%);
     }
     .event-title {
       position: absolute; z-index: 1;
-      left: clamp(16px, 1.5vw, 28px);
-      bottom: clamp(14px, 1.4vw, 26px);
-      line-height: 1;
-      text-transform: uppercase;
+      left: clamp(16px, 1.5vw, 28px); bottom: clamp(14px, 1.4vw, 26px);
+      line-height: 1; text-transform: uppercase;
       text-shadow: 0 2px 18px rgba(0,0,0,.35);
     }
-    .event-kicker {
-      display: block;
-      font-weight: 700;
-      font-size: clamp(11px, 1vw, 19px);
-      letter-spacing: .14em;
-    }
+    .event-kicker { display: block; font-weight: 700; font-size: clamp(11px, 1vw, 19px); letter-spacing: .14em; }
     .event-name {
-      display: block;
-      margin-top: .1em;
-      font-family: "Oswald", "Arial Narrow", sans-serif;
-      font-weight: 700;
-      font-size: clamp(44px, 4.6vw, 88px);
-      line-height: .9;
+      display: block; margin-top: .1em;
+      font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700;
+      font-size: clamp(44px, 4.6vw, 88px); line-height: .9;
     }
     .event-sub {
-      display: flex; align-items: baseline; gap: .35em;
-      margin-top: .18em;
-      font-family: "Oswald", "Arial Narrow", sans-serif;
-      font-weight: 500;
-      font-size: clamp(16px, 1.65vw, 31px);
-      letter-spacing: .03em;
+      display: flex; align-items: baseline; gap: .35em; margin-top: .18em;
+      font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 500;
+      font-size: clamp(16px, 1.65vw, 31px); letter-spacing: .03em;
     }
-    .event-sub em {
-      font-family: "Fraunces", Georgia, serif;
-      font-style: italic; font-weight: 500;
-      text-transform: none; letter-spacing: 0;
-      color: #e6d4ff;
-    }
+    .event-sub em { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--lilac-soft); }
     .play {
       position: absolute; z-index: 1;
       right: clamp(12px, 1.2vw, 20px); bottom: clamp(12px, 1.2vw, 20px);
       width: clamp(40px, 3vw, 54px); height: clamp(40px, 3vw, 54px);
-      display: grid; place-items: center;
-      border-radius: 50%;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.4);
+      display: grid; place-items: center; border-radius: 50%;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       transition: background .2s, transform .2s;
     }
     .play svg { width: 40%; height: 40%; margin-left: 8%; }
     .event:hover .play { background: rgba(255,255,255,.3); transform: scale(1.06); }
 
-    /* Video lightbox */
-    .lightbox {
-      width: min(1100px, 92vw);
-      margin: auto; padding: 0;
-      border: 0; border-radius: 18px; overflow: hidden;
-      background: #000; color: var(--white);
+    /* ───────────── Meet Oluwatosin ───────────── */
+    .meet-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+    .meet-photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--plum-900); aspect-ratio: 4 / 5; }
+    .meet-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .meet-photo figcaption {
+      position: absolute; left: 16px; bottom: 16px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-size: 13px; font-weight: 600;
     }
-    .lightbox::backdrop { background: rgba(8, 2, 14, .85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    .lightbox video { width: 100%; aspect-ratio: 3 / 2; background: #000; }
-    .lightbox-close {
-      position: absolute; top: 12px; right: 12px; z-index: 2;
-      width: 44px; height: 44px; display: grid; place-items: center;
-      border-radius: 50%; background: rgba(0,0,0,.55);
-    }
-    .lightbox-close svg { width: 22px; height: 22px; }
+    .meet-copy .h2 { margin-top: 16px; }
+    .meet-copy .lede { margin-top: 22px; max-width: 54ch; }
+    .meet-copy .actions { margin-top: 32px; }
+    .meet-stats { margin-top: clamp(36px, 6vh, 64px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    /* ───────────── What I do (carousel) ───────────── */
-    .work { padding: clamp(36px, 6vh, 72px) 0 clamp(40px, 7vh, 88px); scroll-margin-top: var(--nav-h); }
-    .work-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: 0 var(--edge);
-      margin-bottom: clamp(18px, 3.5vh, 40px);
+    /* ───────────── Book shelf ───────────── */
+    .shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 28px); list-style: none; }
+    .shelf-item { display: block; }
+    .shelf-cover {
+      position: relative; display: grid; place-items: center;
+      padding: clamp(24px, 3vw, 52px) clamp(30px, 4vw, 70px);
+      border-radius: var(--radius);
+      background: radial-gradient(70% 60% at 50% 40%, #fff 0%, var(--paper-2) 100%);
+      transition: background .3s;
     }
-    .work-heading { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: clamp(16px, 2vw, 32px); row-gap: 6px; }
-    .work-heading h2 {
-      font-size: clamp(28px, min(2.9vw, 6vh), 50px);
-      font-weight: 500; letter-spacing: -.045em; line-height: 1.05;
-    }
-    .work-more {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: clamp(15px, 1.3vw, 22px); font-weight: 500;
-      color: rgba(255,255,255,.58);
-      transition: color .2s;
-    }
-    .work-more svg { width: 1em; height: 1em; transition: transform .2s; }
-    .work-more:hover { color: var(--white); }
-    .work-more:hover svg { transform: translateX(3px); }
+    .shelf-cover .book-img { transition: transform .6s var(--ease), filter .6s var(--ease); filter: drop-shadow(0 18px 22px rgba(40,20,30,.18)); }
+    .shelf-item:hover .book-img { transform: translateY(-8px) rotate(-1.2deg); filter: drop-shadow(0 30px 30px rgba(40,20,30,.24)); }
+    .shelf-new { position: absolute; top: 16px; left: 16px; padding: 5px 11px; font-size: 11px; }
+    .shelf-for { display: block; margin-top: 20px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--plum-600); }
+    .shelf-title { display: block; margin-top: 8px; font-size: clamp(20px, 1.6vw, 26px); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+    .shelf-sub { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: rgba(27,19,32,.65); }
 
-    .work-arrows { display: flex; gap: 12px; flex-shrink: 0; }
-    .round {
-      width: clamp(40px, 3vw, 52px); aspect-ratio: 1;
-      display: grid; place-items: center;
-      border-radius: 50%; background: #1d1b20;
-      transition: background .2s, opacity .2s;
-    }
-    .round svg { width: 44%; height: 44%; }
-    .round:hover:not(:disabled) { background: #2d2a31; }
-    .round:disabled { opacity: .35; cursor: default; }
-
-    .work-track {
-      /* Card size follows screen width, but also shrinks on short screens so the row fits in view */
-      --card-w: clamp(230px, min(23.4vw, calc((100vh - 200px) * .75)), 440px);
-      display: flex; gap: clamp(10px, 1vw, 18px);
-      padding: 0 var(--edge);
-      list-style: none;
-      overflow-x: auto; overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge);
-      scrollbar-width: none;
-    }
-    .work-track::-webkit-scrollbar { display: none; }
-    .work-track > li { flex: 0 0 var(--card-w); scroll-snap-align: start; }
-
-    .work-card {
-      position: relative; isolation: isolate; overflow: hidden;
-      display: block; aspect-ratio: 3 / 4;
-      border-radius: clamp(14px, 1.2vw, 22px);
-      background: #17121c;
-      container-type: inline-size; /* text below scales with the card (cqi units) */
-    }
-    .work-media {
-      position: absolute; inset: 0; z-index: -2;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform .8s cubic-bezier(.2,.7,.2,1);
-    }
-    .work-card:hover .work-media,
-    .work-card:focus-visible .work-media { transform: scale(1.045); }
-    .work-card::after {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background: linear-gradient(to top,
-        rgba(8, 4, 12, .88) 0%,
-        rgba(8, 4, 12, .58) 28%,
-        rgba(8, 4, 12, .12) 52%,
-        rgba(8, 4, 12, 0) 64%);
-    }
-    .work-text {
-      position: absolute; inset: auto 0 0;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 0 6cqi 8cqi;
-      text-align: center;
-      text-shadow: 0 2px 16px rgba(0,0,0,.35);
-    }
-    .work-kicker { font-weight: 700; font-size: 5cqi; letter-spacing: .12em; text-transform: uppercase; }
-    .work-name {
-      margin-top: 1.6cqi;
-      font-family: "Oswald", "Arial Narrow", sans-serif;
-      font-weight: 700; font-size: var(--t, 19cqi); line-height: .9;
-      text-transform: uppercase;
-    }
-    .work-sub {
-      margin-top: 1.4cqi;
-      font-family: "Oswald", "Arial Narrow", sans-serif;
-      font-weight: 500; font-size: 7cqi; line-height: 1;
-      text-transform: uppercase; letter-spacing: .04em;
-    }
-    .work-sub em {
-      font-family: "Fraunces", Georgia, serif; font-style: italic;
-      text-transform: none; letter-spacing: 0; color: #e6d4ff;
-    }
-    .work-line {
-      margin-top: 4.5cqi; max-width: 24ch;
-      text-wrap: balance;
-      font-size: max(13px, 5.2cqi); font-weight: 500; line-height: 1.3;
-      color: rgba(255,255,255,.88);
-    }
-
-    /* ───────────── Responsive ───────────── */
-    @media (max-width: 1180px) {
-      .nav-main, .text-link { display: none; }
-      .burger { display: grid; }
-      .nav-actions { margin-left: auto; }
-    }
-
-    @media (max-width: 900px) {
-      :root { --nav-h: 72px; }
-      .pill.nav-cta { display: none; }
-    }
-
-    /* Narrow or squarer screens (phones, tablets, 4:3 monitors):
-       photo sits on top and fades into plum; copy sits on solid colour below */
+    /* ───────────── Responsive (home) ───────────── */
     @media (max-width: 900px), (max-aspect-ratio: 3/2) {
       .hero-title { font-size: clamp(42px, 7vw, 76px); }
       .hero-card {
         grid-template-columns: 1fr;
-        height: auto;
-        min-height: 0;
+        height: auto; min-height: 0;
         gap: 36px;
         padding-top: min(108vw, 620px);
         background: var(--plum-950);
@@ -442,98 +180,91 @@
       .hero-bg, .hero-shade { bottom: auto; height: min(128vw, 760px); }
       .hero-bg { object-position: 52% 6%; }
       .hero-shade {
-        background: linear-gradient(to top,
-          var(--plum-950) 0%,
-          rgba(20, 5, 31, .75) 16%,
-          rgba(20, 5, 31, .2) 34%,
-          rgba(20, 5, 31, 0) 48%);
+        background: linear-gradient(to top, var(--plum-950) 0%, rgba(20,5,31,.75) 16%, rgba(20,5,31,.2) 34%, rgba(20,5,31,0) 48%);
       }
       .event { width: 100%; max-width: 560px; }
     }
-
-    /* Stacked, but wide enough to keep copy and event side by side */
     @media (min-width: 720px) and (max-aspect-ratio: 3/2),
            (min-width: 720px) and (max-width: 900px) {
       .hero-card { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); }
     }
+    @media (max-width: 600px) { .hero-bg { object-position: 48% 0%; } }
 
-    /* Phones load a portrait crop of the photo (see <picture>) */
-    @media (max-width: 600px) {
-      .hero-bg { object-position: 48% 0%; }
+    @media (max-width: 900px) {
+      .meet-grid { grid-template-columns: 1fr; }
+      .meet-photo { max-width: 520px; }
+      .shelf-grid { grid-template-columns: 1fr; max-width: 460px; }
     }
-
-    /* Touch screens: swipe the cards, one and a bit in view */
-    @media (max-width: 700px) {
-      .work-track { --card-w: 74vw; }
-      .work-arrows { display: none; }
-    }
-
-    @media (max-width: 480px) {
-      .nav { gap: 12px; }
-      .nav-actions { gap: 2px; }
-      .brand { font-size: 15px; letter-spacing: .12em; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+    @media (min-width: 560px) and (max-width: 900px) {
+      .shelf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+      .shelf-cover { padding: 20px; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Launch announcement -->
+  <a class="announce" href="books.html">
+    <span class="announce-tag">New book</span>
+    <span class="announce-text"><b>The Building Blocks for Teens</b> <span class="announce-long">is out now</span></span>
+    <span class="announce-cta"><span class="announce-cta-text">Order your copy</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </a>
 
   <!-- Navigation -->
   <header class="nav">
-    <a class="brand" href="/">Oluwatosin David-Sat</a>
-
+    <a class="brand" href="index.html">Oluwatosin David-Sat</a>
     <nav class="nav-main" aria-label="Main">
       <ul class="menu">
         <li>
-          <a class="menu-link" href="/about">About
+          <a class="menu-link" href="about.html">About
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <ul class="dropdown">
-            <li><a href="/about">About Me</a></li>
-            <li><a href="/impact">Our Impact</a></li>
-            <li><a href="/media">In the Media</a></li>
+            <li><a href="about.html#story">My story</a></li>
+            <li><a href="about.html#beliefs">What I believe</a></li>
+            <li><a href="about.html#impact">Impact &amp; foundation</a></li>
           </ul>
         </li>
         <li>
-          <a class="menu-link" href="/mentorship">Mentorship
+          <a class="menu-link" href="books.html">Shop Books <span class="new-badge">New</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <ul class="dropdown">
-            <li><a href="/mentorship">Mentorship Programme</a></li>
-            <li><a href="/work-with-me">Work With Me</a></li>
+            <li><a href="books.html#building-blocks">The Building Blocks for Teens <span class="new-badge">New</span></a></li>
+            <li><a href="books.html#focus-tracker">The Focus Tracker</a></li>
+            <li><a href="books.html#before-you-hand-over-the-phone">Before You Hand Over the Phone</a></li>
+            <li><a href="books.html#bulk">Bulk orders for schools</a></li>
           </ul>
         </li>
         <li>
-          <a class="menu-link" href="/purpose-conference">Events
+          <a class="menu-link" href="coaching.html">Coaching
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <ul class="dropdown">
-            <li><a href="/purpose-conference">Purpose Conference</a></li>
-            <li><a href="/speaking">Speaking &amp; Engagements</a></li>
+            <li><a href="coaching.html#mentorship">365-day mentorship</a></li>
+            <li><a href="coaching.html#parents">Parent counselling</a></li>
+            <li><a href="coaching.html#schools">Schools &amp; organisations</a></li>
+            <li><a href="coaching.html#apply">Apply now</a></li>
           </ul>
         </li>
         <li>
-          <a class="menu-link" href="/books">Resources
+          <a class="menu-link" href="events.html">Events
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </a>
           <ul class="dropdown">
-            <li><a href="/books">Books &amp; Resources</a></li>
-            <li><a href="/blog">Blog</a></li>
+            <li><a href="events.html#purpose-conference">Purpose Conference</a></li>
+            <li><a href="events.html#speaking">Speaking &amp; engagements</a></li>
+            <li><a href="events.html#invite">Invite Oluwatosin to speak</a></li>
           </ul>
         </li>
-        <li><a class="menu-link" href="/contact">Contact</a></li>
       </ul>
     </nav>
-
     <div class="nav-actions">
-      <button class="icon-btn" type="button" aria-label="Search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-      </button>
-      <a class="text-link" href="/speaking">Invite to speak</a>
-      <a class="pill nav-cta" href="/mentorship#apply">Join mentorship</a>
+      <a class="text-link" href="events.html#invite">Invite to speak</a>
+      <a class="pill nav-cta" href="coaching.html#apply">Join mentorship</a>
       <button class="icon-btn burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -542,24 +273,24 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <h3>About</h3>
-    <a href="/about">About Me</a>
-    <a href="/impact">Our Impact</a>
-    <a href="/media">In the Media</a>
-    <h3>Mentorship</h3>
-    <a href="/mentorship">Mentorship Programme</a>
-    <a href="/work-with-me">Work With Me</a>
+    <a href="about.html">About Oluwatosin</a>
+    <a href="about.html#story">My story</a>
+    <a href="about.html#impact">Impact &amp; foundation</a>
+    <h3>Shop Books</h3>
+    <a href="books.html#building-blocks">The Building Blocks for Teens <span class="new-badge">New</span></a>
+    <a href="books.html#shop">All books</a>
+    <h3>Coaching</h3>
+    <a href="coaching.html#mentorship">365-day mentorship</a>
+    <a href="coaching.html#parents">Parent counselling</a>
+    <a href="coaching.html#schools">Schools &amp; organisations</a>
     <h3>Events</h3>
-    <a href="/purpose-conference">Purpose Conference</a>
-    <a href="/speaking">Speaking &amp; Engagements</a>
-    <h3>Resources</h3>
-    <a href="/books">Books &amp; Resources</a>
-    <a href="/blog">Blog</a>
-    <a href="/contact">Contact</a>
-    <a class="pill" href="/mentorship#apply">Join mentorship</a>
+    <a href="events.html#purpose-conference">Purpose Conference</a>
+    <a href="events.html#invite">Invite Oluwatosin to speak</a>
+    <a class="pill" href="coaching.html#apply">Join mentorship</a>
   </div>
 
-  <!-- Hero -->
-  <main>
+  <main id="main">
+    <!-- Hero -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-card">
         <!-- Browser picks the smallest file that looks sharp: AVIF > WebP > JPEG, sized to the screen -->
@@ -584,14 +315,18 @@
         <div class="hero-copy">
           <h1 class="hero-title"><span>Every teenager</span> <span>carries an</span> <span>assignment</span></h1>
           <p class="hero-sub">Helping young people discover who they are, why they matter and where they’re going.</p>
-          <a class="pill hero-cta" href="/mentorship#apply">Join the mentorship</a>
+          <a class="pill hero-cta" href="coaching.html#apply">Join the mentorship</a>
         </div>
 
-        <button class="event" type="button" aria-haspopup="dialog" aria-controls="eventVideo" aria-label="Next event: Oluwatosin David-Sat Purpose Conference, every year. Play video">
+        <button class="event" type="button" aria-haspopup="dialog"
+          data-video="https://res.cloudinary.com/dytz7qmuv/video/upload/v1797036158/instagram_1796922906144_720p_admgt9.mp4"
+          data-poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_3,q_auto,f_auto/v1797036158/instagram_1796922906144_720p_admgt9.jpg"
+          data-ratio="3 / 2" data-title="Purpose Conference video"
+          aria-label="Next event: Oluwatosin David-Sat Purpose Conference, every year. Play video">
           <span class="event-label"><span class="dot" aria-hidden="true"></span>Next event</span>
           <span class="event-media">
             <!-- Small poster shows instantly; the lighter 960px video loads only after the page has finished loading -->
-            <video id="eventPreview" muted loop playsinline preload="none" aria-hidden="true"
+            <video muted loop playsinline preload="none" aria-hidden="true" data-after-load
               poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_3,w_960,q_auto,f_auto/v1797036158/instagram_1796922906144_720p_admgt9.jpg"
               data-src="https://res.cloudinary.com/dytz7qmuv/video/upload/w_960,q_auto/v1797036158/instagram_1796922906144_720p_admgt9.mp4"></video>
             <span class="event-title">
@@ -608,11 +343,11 @@
     </section>
 
     <!-- What I do -->
-    <section class="work" id="work" aria-labelledby="work-title">
+    <section class="work" id="work" aria-labelledby="work-title" data-carousel>
       <div class="work-head">
         <div class="work-heading">
           <h2 id="work-title">Raising a purposeful generation</h2>
-          <a class="work-more" href="/work-with-me">Explore my work
+          <a class="work-more" href="coaching.html">Explore my work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
           </a>
         </div>
@@ -629,7 +364,7 @@
       <!-- Video cards: light 8–10s silent previews from Cloudinary; they load and play only when on screen -->
       <ul class="work-track" id="workTrack">
         <li>
-          <a class="work-card" href="/speaking">
+          <a class="work-card" href="events.html#speaking">
             <video class="work-media" style="object-position: 50% 75%" muted loop playsinline preload="none" aria-hidden="true"
               data-poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_6,w_540,q_auto,f_auto/v1797041324/instagram_1797040841936_720p_vofpb5.jpg"
               data-src="https://res.cloudinary.com/dytz7qmuv/video/upload/so_6,du_10,w_540,q_auto:eco,ac_none/v1797041324/instagram_1797040841936_720p_vofpb5.mp4"></video>
@@ -642,7 +377,7 @@
           </a>
         </li>
         <li>
-          <a class="work-card" href="/purpose-conference">
+          <a class="work-card" href="events.html#purpose-conference">
             <video class="work-media" style="object-position: 50% 40%" muted loop playsinline preload="none" aria-hidden="true"
               data-poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_5,w_540,q_auto,f_auto/v1797036219/instagram_1796923091732_720p_oojuen.jpg"
               data-src="https://res.cloudinary.com/dytz7qmuv/video/upload/so_5,du_8,w_540,q_auto:eco,ac_none/v1797036219/instagram_1796923091732_720p_oojuen.mp4"></video>
@@ -655,7 +390,7 @@
           </a>
         </li>
         <li>
-          <a class="work-card" href="/books">
+          <a class="work-card" href="books.html">
             <video class="work-media" style="object-position: 50% 85%" muted loop playsinline preload="none" aria-hidden="true"
               data-poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_0,w_540,q_auto,f_auto/v1797041548/gemini_generated_video_7b7b859c_pfkc2n.jpg"
               data-src="https://res.cloudinary.com/dytz7qmuv/video/upload/w_540,q_auto:eco,ac_none/v1797041548/gemini_generated_video_7b7b859c_pfkc2n.mp4"></video>
@@ -668,7 +403,7 @@
           </a>
         </li>
         <li>
-          <a class="work-card" href="/mentorship">
+          <a class="work-card" href="coaching.html#mentorship">
             <img class="work-media" loading="lazy" decoding="async" alt="A mentor talking with a small circle of teenagers"
               sizes="(max-width: 700px) 74vw, 24vw"
               srcset="https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,ar_3:4,g_auto,w_480,q_auto,f_auto/v1797041171/Gemini_Generated_Image_vuzz2uvuzz2uvuzz_whacvf.jpg 480w,
@@ -684,7 +419,7 @@
           </a>
         </li>
         <li>
-          <a class="work-card" href="/impact">
+          <a class="work-card" href="about.html#impact">
             <img class="work-media" loading="lazy" decoding="async" alt="Oluwatosin David-Sat speaking to students at a school outreach"
               sizes="(max-width: 700px) 74vw, 24vw"
               srcset="https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,ar_3:4,g_auto,w_480,q_auto,f_auto/v1797041206/Gemini_Generated_Image_n159knn159knn159_rnioft.jpg 480w,
@@ -700,7 +435,7 @@
           </a>
         </li>
         <li>
-          <a class="work-card" href="/parent-counselling">
+          <a class="work-card" href="coaching.html#parents">
             <!-- The GIF, delivered as a 160 KB video instead of a 3.9 MB GIF -->
             <video class="work-media" style="object-position: 50% 35%" muted loop playsinline preload="none" aria-hidden="true"
               data-poster="https://res.cloudinary.com/dytz7qmuv/image/upload/pg_1,q_auto,f_auto/v1797039599/Gemini_Generated_Gif_dh8zpkdh8zpkdh8z_jqyqqp.jpg"
@@ -715,99 +450,220 @@
         </li>
       </ul>
     </section>
+
+    <!-- New book launch -->
+    <section class="launch" id="new-book" aria-labelledby="launch-title">
+      <div class="launch-card panel" data-tilt-area>
+        <div class="launch-sky" aria-hidden="true"></div>
+        <div class="launch-copy">
+          <p class="eyebrow reveal"><span class="dot dot--sun" aria-hidden="true"></span>New book · Just released</p>
+          <h2 class="launch-title reveal" id="launch-title" style="--d:.08s">
+            <span class="launch-the">The</span>
+            <span class="launch-main">Building Blocks</span>
+            <span class="launch-for serif">for Teens</span>
+          </h2>
+          <p class="launch-sub reveal" style="--d:.16s">A manual for teenagers, and what to expect from them.</p>
+          <p class="launch-text reveal" style="--d:.2s">A practical, faith-rooted guide that helps teenagers discover their identity, understand their worth and chart a path to purposeful living through the formative teenage years.</p>
+          <div class="actions reveal" style="--d:.26s">
+            <a class="btn btn--sun" href="books.html#order">Order your copy
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="books.html#building-blocks">Inside the book</a>
+          </div>
+          <ul class="launch-chips reveal" style="--d:.32s" aria-label="Who it’s for">
+            <li>For teenagers</li><li>For parents</li><li>For teachers &amp; mentors</li>
+          </ul>
+        </div>
+        <div class="launch-art">
+          <div class="launch-sun" aria-hidden="true"></div>
+          <div class="launch-float">
+            <div class="launch-book" data-tilt>
+              <picture>
+                <source type="image/avif" sizes="(max-width: 900px) 64vw, 430px"
+                  srcset="assets/books/building-blocks-480.avif 480w, assets/books/building-blocks-800.avif 800w, assets/books/building-blocks-1200.avif 1200w">
+                <img class="book-img" src="assets/books/building-blocks-800.webp" sizes="(max-width: 900px) 64vw, 430px"
+                  srcset="assets/books/building-blocks-480.webp 480w, assets/books/building-blocks-800.webp 800w, assets/books/building-blocks-1200.webp 1200w"
+                  width="1125" height="1660" loading="lazy" decoding="async"
+                  alt="The Building Blocks for Teens by Oluwatosin David-Sat: a teenager walking a winding path towards a red sunset">
+              </picture>
+            </div>
+            <div class="launch-seal" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+                <text textLength="455" lengthAdjust="spacing"><textPath href="#sealPath" textLength="455" lengthAdjust="spacing">NEW RELEASE • OUT NOW • NEW RELEASE • OUT NOW •</textPath></text></svg>
+              <b>NEW</b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>The Building Blocks for Teens</span><span class="s">✦</span><span class="o">Out now</span><span class="s">✦</span><span>A manual for teenagers</span><span class="s">✦</span><span class="o">Order your copy</span><span class="s">✦</span>
+          <span>The Building Blocks for Teens</span><span class="s">✦</span><span class="o">Out now</span><span class="s">✦</span><span>A manual for teenagers</span><span class="s">✦</span><span class="o">Order your copy</span><span class="s">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Oluwatosin -->
+    <section class="section meet" id="about" aria-labelledby="meet-title">
+      <div class="meet-grid">
+        <figure class="meet-photo reveal">
+          <img loading="lazy" decoding="async" width="720" height="900"
+            sizes="(max-width: 900px) 90vw, 38vw"
+            srcset="https://res.cloudinary.com/dytz7qmuv/video/upload/so_41,c_fill,ar_4:5,g_south,w_480,q_auto,f_auto/v1797041324/instagram_1797040841936_720p_vofpb5.jpg 480w,
+                    https://res.cloudinary.com/dytz7qmuv/video/upload/so_41,c_fill,ar_4:5,g_south,w_720,q_auto,f_auto/v1797041324/instagram_1797040841936_720p_vofpb5.jpg 720w"
+            src="https://res.cloudinary.com/dytz7qmuv/video/upload/so_41,c_fill,ar_4:5,g_south,w_720,q_auto,f_auto/v1797041324/instagram_1797040841936_720p_vofpb5.jpg"
+            alt="Oluwatosin David-Sat speaking from the podium at the Purpose Conference 2026">
+          <figcaption>On stage at Purpose Conference 2026</figcaption>
+        </figure>
+        <div class="meet-copy">
+          <p class="eyebrow reveal">About Oluwatosin</p>
+          <h2 class="h2 reveal" id="meet-title" style="--d:.06s">I have dedicated my life to helping teenagers know who they are.</h2>
+          <p class="lede reveal" style="--d:.12s">I’m a teenage and youth development coach, mentor, speaker and author, and the founder of Pure &amp; Sane Impact Foundation. Before this became my full-time assignment, I spent years in schools as a teacher, counsellor and Vice Principal, and I kept meeting brilliant young people who didn’t yet know who they were.</p>
+          <div class="actions reveal" style="--d:.18s">
+            <a class="btn" href="about.html#story">Meet Oluwatosin
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="about.html#impact">See our impact</a>
+          </div>
+          <div class="stats meet-stats reveal" style="--d:.24s">
+            <div class="stat"><b>5,000+</b><span>Students reached in the last 18 months</span></div>
+            <div class="stat"><b>25+</b><span>Schools visited across Nigeria</span></div>
+            <div class="stat"><b>200+</b><span>Young people at Purpose Conference 2025</span></div>
+            <div class="stat"><b>365</b><span>Days of mentorship for every enrolled teen</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book shelf -->
+    <section class="section section--paper" aria-labelledby="shelf-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop books</p>
+          <h2 class="h2" id="shelf-title">Practical books for teens, children and parents</h2>
+        </div>
+        <a class="btn btn--dark" href="books.html#shop">Visit the bookshop
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <ul class="shelf-grid">
+        <li class="reveal">
+          <a class="shelf-item" href="books.html#building-blocks">
+            <span class="shelf-cover">
+              <picture>
+                <source type="image/avif" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/building-blocks-480.avif 480w, assets/books/building-blocks-800.avif 800w">
+                <img class="book-img" src="assets/books/building-blocks-480.webp" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/building-blocks-480.webp 480w, assets/books/building-blocks-800.webp 800w" width="1125" height="1660" loading="lazy" decoding="async" alt="">
+              </picture>
+              <span class="new-badge shelf-new">New</span>
+            </span>
+            <span class="shelf-for">For teenagers</span>
+            <span class="shelf-title">The Building Blocks for Teens</span>
+            <span class="shelf-sub">A manual for teenagers and what to expect from them</span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.08s">
+          <a class="shelf-item" href="books.html#focus-tracker">
+            <span class="shelf-cover">
+              <picture>
+                <source type="image/avif" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/focus-tracker-480.avif 480w, assets/books/focus-tracker-800.avif 800w">
+                <img class="book-img" src="assets/books/focus-tracker-480.webp" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/focus-tracker-480.webp 480w, assets/books/focus-tracker-800.webp 800w" width="1125" height="1660" loading="lazy" decoding="async" alt="">
+              </picture>
+            </span>
+            <span class="shelf-for">For children</span>
+            <span class="shelf-title">The Focus Tracker</span>
+            <span class="shelf-sub">Designed to train your attention</span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.16s">
+          <a class="shelf-item" href="books.html#before-you-hand-over-the-phone">
+            <span class="shelf-cover">
+              <picture>
+                <source type="image/avif" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/before-you-hand-over-the-phone-480.avif 480w, assets/books/before-you-hand-over-the-phone-800.avif 800w">
+                <img class="book-img" src="assets/books/before-you-hand-over-the-phone-480.webp" sizes="(max-width: 900px) 60vw, 22vw" srcset="assets/books/before-you-hand-over-the-phone-480.webp 480w, assets/books/before-you-hand-over-the-phone-800.webp 800w" width="1125" height="1660" loading="lazy" decoding="async" alt="">
+              </picture>
+            </span>
+            <span class="shelf-for">For parents</span>
+            <span class="shelf-title">Before You Hand Over the Phone</span>
+            <span class="shelf-sub">A parent’s guide to preparing children for the digital world</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Get started -->
+    <section class="section--tight inset">
+      <div class="panel cta-band">
+        <div>
+          <p class="eyebrow">Get started</p>
+          <h2 class="h2" style="margin-top:16px">Ready to help a young person thrive?</h2>
+          <p class="lede">Whether it’s mentorship for your teenager, a speaking invitation, a school programme or a partnership, let’s talk.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="coaching.html#apply">Join the mentorship</a>
+          <a class="btn btn--ghost" href="events.html#invite">Invite me to speak</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <dialog class="lightbox" id="eventVideo" aria-label="Purpose Conference video">
-    <button class="lightbox-close" type="button" aria-label="Close video">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <video controls playsinline preload="none"
-      poster="https://res.cloudinary.com/dytz7qmuv/video/upload/so_3,q_auto,f_auto/v1797036158/instagram_1796922906144_720p_admgt9.jpg"
-      src="https://res.cloudinary.com/dytz7qmuv/video/upload/v1797036158/instagram_1796922906144_720p_admgt9.mp4"></video>
-  </dialog>
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-news">
+        <p class="eyebrow">Monthly letter</p>
+        <h2 class="h3" style="margin-top:14px">Get practical tools for raising purposeful teenagers</h2>
+        <p>A short read each month. No spam, just wisdom for parents and teens.</p>
+        <form class="news-form" data-newsletter>
+          <label class="sr-only" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" name="email" required placeholder="Your email address" autocomplete="email">
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p class="form-note" role="status"></p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="books.html">Shop Books</a></li>
+            <li><a href="coaching.html">Coaching</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Work with me</h3>
+          <ul>
+            <li><a href="coaching.html#apply">Join the mentorship</a></li>
+            <li><a href="coaching.html#parents">Parent counselling</a></li>
+            <li><a href="events.html#invite">Invite me to speak</a></li>
+            <li><a href="about.html#partner">Partner with the foundation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <ul>
+            <li><a href="mailto:tosindavidsat@gmail.com">tosindavidsat@gmail.com</a></li>
+            <li><a href="https://wa.me/2348106817785" target="_blank" rel="noopener">+234 810 681 7785</a></li>
+            <li>Abuja, Nigeria · available worldwide</li>
+          </ul>
+          <div class="socials">
+            <a href="https://www.instagram.com/tosindavidsat/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/tosindavidsat" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.9-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V8.8c0-.5.3-.8 1-.8Z"/></svg></a>
+            <a href="https://x.com/tosindavidsat" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+            <a href="https://www.tiktok.com/@tosindavidsat" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.4 1.9 4 4.5 4.2v3.3c-1.7 0-3.2-.5-4.5-1.4v6.6a6.2 6.2 0 1 1-6.2-6.2c.3 0 .7 0 1 .1v3.4a2.9 2.9 0 1 0 2 2.7V3h3.2Z"/></svg></a>
+            <a href="https://www.youtube.com/@officialtosindavidsat" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C17 5 12 5 12 5s-5 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9C7 19 12 19 12 19s5 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
+            <a href="https://linkedin.com/in/tosindavidsat" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5h-3V20h3V8.5ZM5 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM20.5 13.4c0-3-1.6-5.1-4.4-5.1-1.5 0-2.6.8-3.1 1.6V8.5H10V20h3v-6.1c0-1.5.7-2.6 2.1-2.6s2.1 1 2.1 2.6V20h3.3v-6.6Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Oluwatosin David-Sat</p>
+    <p class="footer-quote serif">“I see godly children everywhere.”</p>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Oluwatosin David-Sat. All rights reserved.</span>
+      <span>Founder, Pure &amp; Sane Impact Foundation</span>
+    </div>
+  </footer>
 
-  <script>
-    // Mobile menu
-    const burger = document.querySelector('.burger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('is-open');
-      burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-
-    // Preview video: load it only after the page (and the hero photo) has finished loading,
-    // so it never competes with the photo for bandwidth. Skipped for reduced-motion and data-saver users.
-    const preview = document.getElementById('eventPreview');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const playPreview = () => {
-      if (reduceMotion || saveData) return;
-      if (!preview.src) preview.src = preview.dataset.src;
-      preview.play().catch(() => {});
-    };
-    if (document.readyState === 'complete') setTimeout(playPreview, 300);
-    else window.addEventListener('load', () => setTimeout(playPreview, 300));
-
-    // Lightbox: full video with sound
-    const dialog = document.getElementById('eventVideo');
-    const full = dialog.querySelector('video');
-    document.querySelector('.event').addEventListener('click', () => {
-      dialog.showModal();
-      preview.pause();
-      full.currentTime = 0;
-      full.play().catch(() => {});
-    });
-    const closeDialog = () => dialog.close();
-    dialog.querySelector('.lightbox-close').addEventListener('click', closeDialog);
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
-    dialog.addEventListener('close', () => {
-      full.pause();
-      playPreview();
-    });
-
-    // ── What I do: arrows ──
-    const track = document.getElementById('workTrack');
-    const prevBtn = document.querySelector('[data-scroll="prev"]');
-    const nextBtn = document.querySelector('[data-scroll="next"]');
-    const pageStep = () => {
-      const styles = getComputedStyle(track);
-      const step = track.querySelector('li').getBoundingClientRect().width + (parseFloat(styles.columnGap) || 0);
-      const visible = track.clientWidth - parseFloat(styles.paddingLeft);
-      return Math.max(1, Math.floor(visible / step)) * step;   // one "page" of whole cards
-    };
-    const updateArrows = () => {
-      prevBtn.disabled = track.scrollLeft <= 2;
-      nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-    };
-    const scrollTrack = (dir) => track.scrollBy({ left: dir * pageStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
-    prevBtn.addEventListener('click', () => scrollTrack(-1));
-    nextBtn.addEventListener('click', () => scrollTrack(1));
-    track.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    updateArrows();
-
-    // ── What I do: lazy card videos ──
-    const workVideos = [...track.querySelectorAll('video')];
-    // Posters load once the section comes near the screen (not with the hero)
-    new IntersectionObserver((entries, obs) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      workVideos.forEach((v) => { if (!v.poster) v.poster = v.dataset.poster; });
-      obs.disconnect();
-    }, { rootMargin: '400px 0px' }).observe(document.querySelector('.work'));
-    // Each video downloads and plays only while its card is on screen; pauses when it leaves
-    const cardPlayer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target: v, isIntersecting }) => {
-        if (isIntersecting && !reduceMotion && !saveData) {
-          if (!v.src) v.src = v.dataset.src;
-          v.play().catch(() => {});
-        } else if (!v.paused) {
-          v.pause();
-        }
-      });
-    }, { threshold: 0.5 });
-    workVideos.forEach((v) => cardPlayer.observe(v));
-  </script>
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
