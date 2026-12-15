@@ -1,0 +1,97 @@
+/* The bookshop hides the launch bar (it links here); site.css sets --bar-h to 0 when the bar is absent. */
+
+/* ───────────── Launch hero (builds on the shared .launch styles) ───────────── */
+.launch--hero { padding-bottom: 0; }
+.launch--hero .launch-card { min-height: max(520px, calc(100svh - var(--chrome))); }
+.launch--hero .launch-float { width: min(100%, max(260px, calc((100svh - 190px) * .72)), 520px); }
+.launch--hero .launch-main { font-size: clamp(46px, min(6.6vw, 12vh), 128px); }
+.launch-by { margin-top: 10px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: rgba(255,232,210,.75); }
+.hills { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; width: 100%; height: 26%; }
+
+/* ───────────── Inside the book ───────────── */
+.inside { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.inside-intro .h2 { margin-top: 16px; }
+.inside-intro .lede { margin-top: 22px; }
+.inside-intro .actions { margin-top: 30px; }
+.pillars { list-style: none; display: grid; gap: 12px; }
+.pillar {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: baseline;
+  padding: clamp(22px, 2.2vw, 34px); border-radius: var(--radius);
+  background: #fff; box-shadow: 0 1px 0 rgba(27,19,32,.05);
+}
+.pillar-num { grid-row: span 2; font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: clamp(36px, 3vw, 52px); line-height: .9; color: var(--crimson-500); }
+.pillar h3 { font-size: clamp(22px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.03em; }
+.pillar h3 em { font-family: var(--font-fraunces), Georgia, serif; font-weight: 500; color: var(--crimson-700); }
+.pillar p { color: rgba(27,19,32,.7); line-height: 1.55; }
+
+.audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 6vh, 72px); list-style: none; }
+.audience li { padding: 24px; border-radius: calc(var(--radius) * .8); border: 1px solid rgba(27,19,32,.12); }
+.audience b { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--crimson-700); }
+.audience p { margin-top: 10px; line-height: 1.5; color: rgba(27,19,32,.75); }
+
+/* ───────────── Bookshop ───────────── */
+.shop { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.product { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.product-art {
+  position: relative; display: grid; place-items: center;
+  padding: clamp(28px, 3vw, 52px) clamp(40px, 5vw, 80px) clamp(16px, 2vw, 28px);
+  background: var(--tile);
+}
+.product-art .book-img { width: min(100%, 24vw); filter: drop-shadow(0 26px 28px rgba(0,0,0,.45)); transition: transform .6s var(--ease); }
+.product:hover .product-art .book-img { transform: translateY(-8px) rotate(-1deg); }
+.product-art .new-badge { position: absolute; top: 18px; left: 18px; padding: 6px 12px; font-size: 11px; }
+.product-body { display: flex; flex-direction: column; flex: 1; padding: clamp(22px, 2vw, 32px); }
+.product-for { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); }
+.product h3 { margin-top: 10px; font-size: clamp(22px, 1.7vw, 28px); font-weight: 600; letter-spacing: -.03em; line-height: 1.12; }
+.product-sub { margin-top: 6px; font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: 17px; color: var(--lilac-soft); }
+.product-text { margin-top: 14px; color: var(--muted); line-height: 1.6; flex: 1; }
+.product .actions { margin-top: 22px; }
+.product .btn { height: 50px; font-size: 15px; padding: 0 22px; }
+
+/* ───────────── Order ───────────── */
+.order { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.order .h2 { margin-top: 16px; }
+.steps { list-style: none; margin-top: 32px; display: grid; gap: 18px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; line-height: 1.5; color: rgba(255,255,255,.8); }
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--crimson-700); color: var(--sun); font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 18px;
+}
+.steps b { display: block; color: var(--white); }
+.order-card { padding: clamp(24px, 3vw, 48px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.order-card .h3 { margin-bottom: 22px; }
+.order-alt { margin-top: 28px; color: var(--muted); line-height: 1.6; }
+.order-alt a { color: var(--white); border-bottom: 1px solid rgba(255,255,255,.35); }
+
+/* ───────────── Bulk ───────────── */
+.bulk {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) auto; align-items: end; gap: 32px 60px;
+  padding: clamp(32px, 5vw, 88px);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(255,122,69,.3) 0%, rgba(255,122,69,0) 55%),
+    linear-gradient(135deg, var(--crimson-700), var(--crimson-950));
+}
+.bulk .eyebrow { color: var(--sun); }
+.bulk .h2 { margin-top: 16px; max-width: 18ch; }
+.bulk .lede { margin-top: 18px; max-width: 52ch; }
+
+@media (max-width: 1100px) {
+  .shop { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+  .product { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .product-art { padding: 28px; }
+  .product-art .book-img { width: min(100%, 40vw); }
+}
+@media (max-width: 900px) {
+  .inside, .order { grid-template-columns: 1fr; }
+  .audience { grid-template-columns: 1fr; }
+  .bulk { grid-template-columns: 1fr; align-items: start; }
+  .hills { height: 14%; }
+}
+@media (max-width: 560px) {
+  .product { grid-template-columns: 1fr; }
+  .product-art { padding: 32px 70px 18px; }
+}
+
+/* Optional price (shown only when one is entered in the editor) */
+.product-price { margin-top: 14px; font-family: var(--font-oswald), "Arial Narrow", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .02em; color: var(--sun); }

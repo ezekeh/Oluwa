@@ -1,0 +1,92 @@
+.facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter);
+  padding: var(--gutter) var(--gutter) 0;
+  list-style: none;
+}
+.facts li {
+  display: flex; gap: 14px; align-items: center;
+  padding: clamp(16px, 1.6vw, 24px); border-radius: calc(var(--radius) * .7);
+  background: var(--card);
+  font-size: clamp(14px, 1vw, 16px); font-weight: 600; line-height: 1.35;
+}
+.facts svg { flex-shrink: 0; width: 26px; height: 26px; color: var(--lilac); }
+
+/* ───────────── My full story ───────────── */
+.story { display: grid; grid-template-columns: minmax(220px, .62fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: start; }
+.story-side { position: sticky; top: calc(var(--nav-h) + 32px); }
+.story-side .h2 { margin-top: 16px; }
+.story-side p { margin-top: 16px; color: rgba(27,19,32,.65); line-height: 1.55; max-width: 32ch; }
+.chapters { list-style: none; margin-top: 28px; display: grid; gap: 2px; counter-reset: ch; }
+.chapters a {
+  display: flex; gap: 14px; padding: 10px 0;
+  border-top: 1px solid rgba(27,19,32,.12);
+  font-weight: 600; color: rgba(27,19,32,.7);
+  transition: color .2s, padding-left .25s var(--ease);
+}
+.chapters a span { font-family: var(--font-oswald), sans-serif; color: var(--plum-600); }
+.chapters a:hover { color: var(--paper-ink); padding-left: 6px; }
+
+.story-body { max-width: 720px; }
+.chapter + .chapter { margin-top: clamp(48px, 7vh, 80px); }
+.chapter-num { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .16em; color: var(--plum-600); }
+.chapter h3 { margin: 10px 0 20px; font-size: clamp(26px, 2.4vw, 40px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+.chapter .prose { font-size: clamp(17px, 1.2vw, 20px); }
+.chapter:first-child .prose p:first-child::first-letter {
+  float: left; margin: .06em .12em 0 0;
+  font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: 4.2em; line-height: .8; color: var(--plum-600);
+}
+.pull {
+  margin: clamp(44px, 7vh, 80px) 0;
+  padding: clamp(28px, 3vw, 48px);
+  border-radius: var(--radius);
+  background: var(--paper-ink); color: var(--white);
+}
+.pull blockquote { font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: clamp(28px, 3vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
+.pull figcaption { margin-top: 16px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+.story-figure { margin: clamp(40px, 6vh, 64px) 0; }
+.story-figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0%; border-radius: var(--radius); background: var(--paper-2); }
+.story-figure figcaption { margin-top: 12px; font-size: 14px; color: rgba(27,19,32,.6); }
+.signoff { margin-top: 40px; font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: clamp(28px, 2.4vw, 38px); color: var(--plum-600); }
+
+/* ───────────── Journey ───────────── */
+.journey { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.journey li { position: relative; padding: clamp(22px, 2.2vw, 36px); background: var(--card); min-height: 220px; }
+.journey .when { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: clamp(30px, 2.6vw, 44px); line-height: 1; }
+.journey .when small { display: block; margin-bottom: 8px; font-family: var(--font-inter), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); }
+.journey p { margin-top: 14px; color: var(--muted); line-height: 1.5; }
+.journey li.is-now { background: linear-gradient(160deg, var(--crimson-700), var(--crimson-900)); }
+.journey li.is-now small { color: var(--sun); }
+.journey li.is-now p { color: rgba(255,255,255,.8); }
+.journey li.is-now a { display: inline-block; margin-top: 14px; }
+
+/* ───────────── Beliefs ───────────── */
+.beliefs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; }
+.belief { padding: clamp(26px, 2.6vw, 44px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.belief-num { font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: 54px; line-height: 1; color: var(--lilac); }
+.belief h3 { margin-top: 26px; font-size: clamp(24px, 2vw, 32px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+.belief p { margin-top: 14px; color: var(--muted); line-height: 1.6; }
+
+/* ───────────── Impact & foundation ───────────── */
+.found { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.found-photo { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 5; background: var(--plum-900); }
+.found-photo img { width: 100%; height: 100%; object-fit: cover; }
+.found .h2 { margin-top: 16px; }
+.found .prose { margin-top: 22px; }
+.found .actions { margin-top: 32px; }
+.found-stats { margin-top: clamp(40px, 6vh, 72px); }
+
+@media (max-width: 1100px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; }
+  .story-side { position: static; }
+  .beliefs { grid-template-columns: 1fr; }
+  .found { grid-template-columns: 1fr; }
+  .found-photo { max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .facts, .journey { grid-template-columns: 1fr; }
+  .journey li { min-height: 0; }
+}

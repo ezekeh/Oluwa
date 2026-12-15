@@ -1,0 +1,78 @@
+/* ───────────── Conference hero ───────────── */
+.conf-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 72px);
+  min-height: min(calc(100svh - var(--chrome)), 900px);
+  padding: clamp(24px, min(3.4vw, 6vh), 64px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(55% 80% at 78% 50%, rgba(106,43,176,.6), rgba(106,43,176,0) 70%),
+    linear-gradient(150deg, var(--plum-900), var(--plum-950) 70%);
+}
+.reel-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1vw, 18px); align-items: center; }
+.reel {
+  position: relative; overflow: hidden; aspect-ratio: 9 / 16;
+  border-radius: clamp(14px, 1.2vw, 22px); background: var(--plum-800);
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,.7);
+}
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel:nth-child(1) { transform: translateY(7%); }
+.reel:nth-child(3) { transform: translateY(-7%); }
+.reel-wall { max-height: calc(100svh - var(--chrome) - 2 * clamp(24px, min(3.4vw, 6vh), 64px)); width: min(100%, calc((100svh - var(--chrome) - 120px) * 9 / 16 * 3 + 40px)); justify-self: end; }
+.conf-title { margin-top: 14px; line-height: .86; text-transform: uppercase; }
+.conf-title span { display: block; }
+.conf-kicker { font-weight: 700; font-size: clamp(13px, 1.1vw, 20px); letter-spacing: .16em; }
+.conf-name { margin-top: .08em; font-family: var(--font-oswald), "Arial Narrow", sans-serif; font-weight: 700; font-size: clamp(72px, min(11vw, 20vh), 220px); line-height: .86; }
+.conf-sub { margin-top: .12em; font-family: var(--font-oswald), "Arial Narrow", sans-serif; font-weight: 500; font-size: clamp(24px, min(3vw, 5.6vh), 58px); letter-spacing: .03em; }
+.conf-sub em { font-family: var(--font-fraunces), Georgia, serif; font-style: italic; text-transform: none; letter-spacing: 0; color: var(--lilac-soft); }
+.conf-hero .lede { margin-top: clamp(14px, 2.4vh, 26px); max-width: 44ch; }
+
+/* ───────────── About the conference ───────────── */
+.conf-about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.conf-about .h2 { margin-top: 16px; }
+.conf-about .prose { margin-top: 22px; }
+.editions { list-style: none; display: grid; gap: 12px; }
+.edition { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 22px 26px; border-radius: calc(var(--radius) * .8); background: var(--card); border: 1px solid var(--line); }
+.edition b { grid-row: span 2; font-family: var(--font-oswald), sans-serif; font-size: clamp(34px, 2.8vw, 48px); line-height: .9; }
+.edition span { font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
+.edition small { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.edition.is-next { background: linear-gradient(140deg, var(--plum-800), var(--plum-950)); border-color: rgba(180,140,255,.35); }
+.edition.is-next b { color: var(--lilac); }
+
+.expect { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(48px, 8vh, 96px); background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.expect li { padding: clamp(22px, 2.2vw, 36px); background: var(--card); }
+.expect h3 { font-size: clamp(20px, 1.6vw, 25px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.expect p { margin-top: 10px; color: var(--muted); line-height: 1.55; }
+.expect .how-num { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .14em; color: var(--lilac); margin-bottom: 12px; }
+
+/* ───────────── Highlights ───────────── */
+.reels { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.reels .work-card { aspect-ratio: 4 / 5; cursor: pointer; }
+.reels .work-name { --t: 15cqi; }
+
+/* ───────────── Speaking ───────────── */
+.speak { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.speak .h2 { margin-top: 16px; }
+.speak .lede { margin-top: 22px; }
+.topics { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.topics li { padding: 10px 16px; border-radius: 999px; background: var(--card-2); font-size: 15px; font-weight: 600; }
+.audiences { margin-top: 26px; color: var(--muted); line-height: 1.6; }
+.audiences b { color: var(--white); }
+.speak .actions { margin-top: 32px; }
+
+/* ───────────── Forms ───────────── */
+.form-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.form-wrap .h2 { margin-top: 16px; }
+.form-wrap .lede { margin-top: 20px; }
+.form-card { padding: clamp(24px, 3vw, 48px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.section--paper .form-card { background: var(--paper-ink); color: var(--white); }
+
+@media (max-width: 1000px) { .expect { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .conf-card { grid-template-columns: 1fr; min-height: 0; }
+  .reel-wall { order: -1; width: 100%; max-height: none; justify-self: stretch; }
+  .conf-about, .speak, .form-wrap { grid-template-columns: 1fr; }
+  .reels { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74vw; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); scrollbar-width: none; }
+  .reels > li { scroll-snap-align: start; }
+}
+@media (max-width: 560px) { .expect { grid-template-columns: 1fr; } }

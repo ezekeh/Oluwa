@@ -1,0 +1,50 @@
+// The frame around every page: fonts, launch bar, menu, footer and the pop-up video player.
+import { Inter_Tight, Oswald, Fraunces } from 'next/font/google'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import SiteBehaviour from '@/components/SiteBehaviour'
+import { Close } from '@/components/Icons'
+import { getContent } from '@/lib/fetch'
+import { LAYOUT_QUERY } from '@/lib/queries'
+import { hrefOf } from '@/lib/links'
+import { siteMetadata } from '@/lib/metadata'
+import '@/styles/site.css'
+
+// Fonts are downloaded at build time and served from the site itself (faster, no Google request).
+const inter = Inter_Tight({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const oswald = Oswald({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-oswald', display: 'swap' })
+const fraunces = Fraunces({ subsets: ['latin'], style: ['italic'], axes: ['opsz'], variable: '--font-fraunces', display: 'swap' })
+
+export const generateMetadata = () => siteMetadata()
+export const viewport = { themeColor: '#000000' }
+
+// Fade-ins need JavaScript; if it hasn't started within 2.5 s, show everything without them.
+const JS_FLAG = "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__site)document.documentElement.classList.remove('js')},2500);"
+
+export default async function SiteLayout({ children }) {
+  const { settings: s = {}, books = [] } = (await getContent(LAYOUT_QUERY)) || {}
+  const contact = { email: s?.email, whatsapp: s?.whatsapp }
+  const a = s?.announcement || {}
+  const bar = { show: a.show, tag: a.tag, boldText: a.boldText, text: a.text, label: a.link?.label, href: hrefOf(a.link, contact) }
+
+  return (
+    <html lang="en" className={`${inter.variable} ${oswald.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header siteName={s?.siteName} bar={bar} books={(books || []).map(({ title, slug, isNew }) => ({ title, slug, isNew }))} />
+        <main id="main">{children}</main>
+        <Footer settings={s || {}} />
+        <dialog className="lightbox" aria-label="Video">
+          <button className="lightbox-close" type="button" aria-label="Close video"><Close /></button>
+          <video controls playsInline preload="none" />
+        </dialog>
+        <SiteBehaviour />
+      </body>
+    </html>
+  )
+}

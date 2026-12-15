@@ -1,0 +1,61 @@
+
+/* ───────────── Split sections ───────────── */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+.split--flip > :first-child { order: 2; }
+.split .h2 { margin-top: 16px; }
+.split .lede { margin-top: 22px; }
+.split .ticks { margin-top: 30px; }
+.split .actions { margin-top: 34px; }
+.media-tile { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 5; background: var(--plum-900); }
+.media-tile img, .media-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-tag {
+  position: absolute; left: 18px; bottom: 18px; z-index: 1;
+  padding: 10px 16px; border-radius: 999px;
+  background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 14px; font-weight: 600; color: var(--white);
+}
+.media-tag b { font-family: var(--font-oswald), sans-serif; font-size: 20px; margin-right: 6px; }
+
+/* How it works */
+.how { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(48px, 8vh, 96px); background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.how li { padding: clamp(22px, 2.2vw, 36px); background: var(--card); }
+.how-num { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .14em; color: var(--lilac); }
+.how h3 { margin-top: 12px; font-size: clamp(22px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.03em; }
+.how p { margin-top: 10px; color: var(--muted); line-height: 1.55; }
+
+.section--paper .ticks li::before { background-color: rgba(106,43,176,.12); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a2bb0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E"); }
+.section--paper .ticks li { color: rgba(27,19,32,.85); }
+.resource {
+  display: flex; gap: 18px; align-items: center; margin-top: 30px; padding: 16px 20px 16px 16px;
+  border-radius: calc(var(--radius) * .8); background: #fff; max-width: 480px;
+  transition: transform .2s;
+}
+.resource:hover { transform: translateY(-2px); }
+.resource img { width: 64px; height: auto; }
+.resource small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-600); }
+.resource b { display: block; margin-top: 4px; font-size: 17px; letter-spacing: -.01em; }
+
+/* Schools */
+.offers { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.offer { padding: clamp(26px, 2.6vw, 44px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.offer svg { width: 34px; height: 34px; color: var(--lilac); }
+.offer h3 { margin-top: 22px; font-size: clamp(22px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.03em; }
+.offer p { margin-top: 12px; color: var(--muted); line-height: 1.6; }
+
+/* Apply */
+.apply { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.apply .h2 { margin-top: 16px; }
+.apply .lede { margin-top: 20px; }
+.apply-card { padding: clamp(24px, 3vw, 48px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.apply-side { margin-top: 32px; display: grid; gap: 14px; }
+.apply-side a { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; }
+.apply-side svg { width: 22px; height: 22px; color: var(--lilac); }
+
+@media (max-width: 1000px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .split, .apply { grid-template-columns: 1fr; }
+  .split--flip > :first-child { order: 0; }
+  .media-tile { max-width: 520px; }
+  .offers { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .how { grid-template-columns: 1fr; } }

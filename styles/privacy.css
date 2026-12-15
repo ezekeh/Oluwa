@@ -1,0 +1,9 @@
+/* Privacy Policy: a simple, readable article */
+.legal { max-width: calc(760px + var(--edge) * 2); margin-inline: auto; padding-top: clamp(40px, 8vh, 96px); }
+.legal .h2 { margin-top: 16px; }
+.legal-date { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.legal .lede { margin-top: 22px; }
+.legal-section { margin-top: clamp(32px, 5vh, 48px); }
+.legal-section .h3 { font-size: clamp(21px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.02em; }
+.legal-section p { margin-top: 12px; line-height: 1.65; color: rgba(255,255,255,.78); max-width: 68ch; }
+.legal-section a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }

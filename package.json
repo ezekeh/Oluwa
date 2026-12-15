@@ -1,0 +1,31 @@
+{
+  "name": "oluwatosin-david-sat-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oluwatosin David-Sat's website: Next.js for the pages, Sanity for editing the content.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "sanity exec scripts/seed.mjs --with-user-token",
+    "seed:replace": "sanity exec scripts/seed.mjs --with-user-token -- --replace",
+    "seed:token": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed.mjs",
+    "seed:dry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed.mjs --dry"
+  },
+  "dependencies": {
+    "@next/env": "^16.5.1",
+    "@portabletext/react": "^8.0.2",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/image-url": "^2.2.0",
+    "groq-js": "^2.0.4",
+    "next": "^16.5.1",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

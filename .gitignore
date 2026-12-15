@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+.env
+.vercel
+.sanity
+*.log
+
+# Screenshots saved here while testing
+image.png
