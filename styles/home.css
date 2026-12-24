@@ -42,11 +42,59 @@
   font-weight: 500; line-height: 1.3; letter-spacing: -.01em;
   color: rgba(255,255,255,.94);
 }
-.hero-cta {
+/* Longer headlines (over ~50 characters) are set smaller so they still fit on one screen */
+.hero-title--long {
+  font-size: clamp(32px, min(3.5vw, 6.4vh), 70px);
+  line-height: .98; letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 12px;
   margin-top: clamp(16px, min(3.4vw, 4.6vh), 64px);
+}
+.hero-cta {
   height: clamp(46px, min(4.3vw, 8.5vh), 80px);
   padding: 0 clamp(24px, 2.6vw, 48px);
   font-size: clamp(16px, min(1.25vw, 2.6vh), 22px);
+}
+.hero-cta--ghost {
+  background: rgba(20,5,31,.28); color: var(--white);
+  border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hero-cta--ghost:hover { background: rgba(255,255,255,.14); border-color: var(--white); }
+
+/* ───────────── How can I help you? ───────────── */
+.paths { padding-bottom: 0; }
+.paths .section-head { margin-bottom: clamp(24px, 4vh, 44px); }
+.paths-grid {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px);
+}
+.paths-grid > li { display: flex; }
+.path-card {
+  display: flex; flex-direction: column; width: 100%;
+  padding: clamp(20px, 1.8vw, 30px);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card);
+  transition: background .25s, border-color .25s, transform .25s var(--ease);
+}
+a.path-card:hover { background: var(--card-2); border-color: rgba(180,140,255,.45); transform: translateY(-3px); }
+.path-who { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lilac); }
+.path-title { margin-top: 14px; font-size: clamp(19px, 1.45vw, 24px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.path-text { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.path-go {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: auto; padding-top: 22px;
+  font-size: 15px; font-weight: 600;
+}
+.path-go svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform .2s; }
+a.path-card:hover .path-go svg { transform: translateX(3px); }
+@media (max-width: 1240px) { .paths-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .paths-grid { grid-template-columns: 1fr; }
+  .path-go { padding-top: 16px; }
 }
 
 /* Event / video card */
@@ -121,6 +169,8 @@
 .meet-copy .h2 { margin-top: 16px; }
 .meet-copy .lede { margin-top: 22px; max-width: 54ch; }
 .meet-copy .actions { margin-top: 32px; }
+.meet-expertise { margin-top: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: clamp(15px, 1.05vw, 17px); color: rgba(255,255,255,.86); }
+@media (max-width: 560px) { .meet-expertise { grid-template-columns: 1fr; } }
 .meet-stats { margin-top: clamp(36px, 6vh, 64px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* ───────────── Book shelf ───────────── */
@@ -143,6 +193,7 @@
 /* ───────────── Responsive (home) ───────────── */
 @media (max-width: 900px), (max-aspect-ratio: 3/2) {
   .hero-title { font-size: clamp(42px, 7vw, 76px); }
+  .hero-title--long { font-size: clamp(32px, 5.4vw, 58px); }
   .hero-card {
     grid-template-columns: 1fr;
     height: auto; min-height: 0;

@@ -60,6 +60,13 @@
 .journey li.is-now a { display: inline-block; margin-top: 14px; }
 
 /* ───────────── Beliefs ───────────── */
+/* Experience & expertise: belief-style cards with an icon */
+.expertise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; }
+.expertise .belief > svg { width: 34px; height: 34px; color: var(--lilac); }
+.expertise .belief h3 { margin-top: 22px; font-size: clamp(21px, 1.6vw, 27px); }
+@media (max-width: 1000px) { .expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .expertise { grid-template-columns: 1fr; } }
+
 .beliefs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; }
 .belief { padding: clamp(26px, 2.6vw, 44px); border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .belief-num { font-family: var(--font-fraunces), Georgia, serif; font-style: italic; font-size: 54px; line-height: 1; color: var(--lilac); }

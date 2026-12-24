@@ -60,6 +60,20 @@
 .audiences b { color: var(--white); }
 .speak .actions { margin-top: 32px; }
 
+/* Speaking page: speaker profile and testimonials */
+.speaker .h2 { margin-top: 16px; }
+.speaker .lede { margin-top: 22px; }
+.speaker .actions { margin-top: 32px; }
+.speaker-photo { margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--plum-900); aspect-ratio: 4 / 5; }
+.speaker-photo img { width: 100%; height: 100%; object-fit: cover; }
+.speaker-creds { margin-top: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; color: rgba(255,255,255,.86); }
+@media (max-width: 560px) { .speaker-creds { grid-template-columns: 1fr; } }
+.quotes { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--gutter); }
+.quote-card { padding: clamp(24px, 2.4vw, 36px); border-radius: var(--radius); background: var(--white); color: var(--paper-ink); }
+.quote-text { font-size: clamp(17px, 1.2vw, 19px); line-height: 1.65; }
+.quote-name { margin-top: 18px; font-weight: 700; }
+.quote-role { margin-top: 2px; font-size: 14px; color: rgba(27,19,32,.6); }
+
 /* ───────────── Forms ───────────── */
 .form-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
 .form-wrap .h2 { margin-top: 16px; }
@@ -69,6 +83,11 @@
 .section--paper .expect { color: var(--white); } /* dark cards on a cream section keep light text */
 .expect li li { padding: 0; background: none; } /* bullet points inside a card aren't cards themselves */
 
+@media (min-width: 1001px) {
+  .expect--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 6 topics: two even rows */
+  .reels--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }  /* 4 videos: one row */
+}
+@media (min-width: 901px) and (max-width: 1000px) { .reels--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .expect { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .conf-card { grid-template-columns: 1fr; min-height: 0; }

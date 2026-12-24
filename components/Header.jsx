@@ -28,26 +28,27 @@ export default function Header({ siteName, bar, books = [] }) {
   const barPath = bar?.href?.split('#')[0]
   const showBar = bar?.show && bar?.href && barPath !== pathname
 
+  // The five areas visitors come for: who she is, speaking, programmes, books, impact.
   const menu = [
     {
       label: 'About', href: '/about',
-      items: [['My story', '/about#story'], ['What I believe', '/about#beliefs'], ['Impact & stories', '/impact']],
+      items: [['My story', '/about#story'], ['Experience & expertise', '/about#experience'], ['What I believe', '/about#beliefs']],
     },
     {
-      label: 'Shop Books', href: '/books', isNew: anyNew,
+      label: 'Speaking', href: '/speaking',
+      items: [['Speaker profile', '/speaking#profile'], ['Keynote topics', '/speaking#topics'], ['Purpose Conference', '/purpose-conference'], ['Events & highlights', '/events'], ['Book Oluwatosin to speak', '/speaking#invite']],
+    },
+    {
+      label: 'Programmes', href: '/coaching',
+      items: [['365-day mentorship', '/coaching#mentorship'], ['Parent counselling', '/coaching#parents'], ['Schools & organisations', '/coaching#schools'], ['All ways to work with me', '/work-with-me'], ['Apply now', '/coaching#apply']],
+    },
+    {
+      label: 'Books & Resources', href: '/books', isNew: anyNew,
       items: [...books.map((b) => [b.title, `/books#${b.slug}`, b.isNew]), ['Bulk orders for schools', '/books#bulk']],
     },
     {
-      label: 'Coaching', href: '/coaching',
-      items: [['365-day mentorship', '/coaching#mentorship'], ['Parent counselling', '/coaching#parents'], ['Schools & organisations', '/coaching#schools'], ['Apply now', '/coaching#apply']],
-    },
-    {
-      label: 'Events', href: '/events',
-      items: [['Events & highlights', '/events'], ['Purpose Conference', '/purpose-conference'], ['Invite to speak', '/speaking']],
-    },
-    {
-      label: 'Work with me', href: '/work-with-me',
-      items: [['All ways to work with me', '/work-with-me'], ['Partnerships', '/partnership'], ['Media & press', '/media'], ['Blog', '/blog']],
+      label: 'Impact', href: '/impact',
+      items: [['Impact & stories', '/impact'], ['Pure & Sane Impact Foundation', '/about#impact'], ['Partnerships', '/partnership'], ['Media & press', '/media'], ['Blog', '/blog']],
     },
     { label: 'Contact', href: '/contact' },
   ]
@@ -93,7 +94,7 @@ export default function Header({ siteName, bar, books = [] }) {
           </ul>
         </nav>
         <div className="nav-actions">
-          <Link className="text-link" href="/events#invite">Invite to speak</Link>
+          <Link className="text-link" href="/speaking#invite">Invite me to speak</Link>
           <Link className="pill nav-cta" href="/coaching#apply">Join mentorship</Link>
           <button
             className="icon-btn burger"
@@ -112,22 +113,25 @@ export default function Header({ siteName, bar, books = [] }) {
         <h3>About</h3>
         <Link href="/about">About Oluwatosin</Link>
         <Link href="/about#story">My story</Link>
-        <Link href="/impact">Impact &amp; stories</Link>
-        <h3>Shop Books</h3>
+        <Link href="/about#experience">Experience &amp; expertise</Link>
+        <h3>Speaking</h3>
+        <Link href="/speaking">Speaker profile &amp; topics</Link>
+        <Link href="/speaking#invite">Invite Oluwatosin to speak</Link>
+        <Link href="/purpose-conference">Purpose Conference</Link>
+        <Link href="/events">Events &amp; highlights</Link>
+        <h3>Programmes</h3>
+        <Link href="/coaching#mentorship">365-day mentorship</Link>
+        <Link href="/coaching#parents">Parent counselling</Link>
+        <Link href="/coaching#schools">Schools &amp; organisations</Link>
+        <Link href="/work-with-me">All ways to work with me</Link>
+        <h3>Books &amp; Resources</h3>
         {newBooks.map((b) => (
           <Link key={b.slug} href={`/books#${b.slug}`}>{b.title} <NewBadge /></Link>
         ))}
         <Link href="/books#shop">All books</Link>
-        <h3>Coaching</h3>
-        <Link href="/coaching#mentorship">365-day mentorship</Link>
-        <Link href="/coaching#parents">Parent counselling</Link>
-        <Link href="/coaching#schools">Schools &amp; organisations</Link>
-        <h3>Events</h3>
-        <Link href="/events">Events &amp; highlights</Link>
-        <Link href="/purpose-conference">Purpose Conference</Link>
-        <Link href="/speaking">Invite Oluwatosin to speak</Link>
-        <h3>Work with me</h3>
-        <Link href="/work-with-me">All ways to work with me</Link>
+        <h3>Impact</h3>
+        <Link href="/impact">Impact &amp; stories</Link>
+        <Link href="/about#impact">Pure &amp; Sane Impact Foundation</Link>
         <Link href="/partnership">Partnerships</Link>
         <Link href="/media">Media &amp; press</Link>
         <Link href="/blog">Blog</Link>

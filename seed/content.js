@@ -100,7 +100,7 @@ export const documents = [
     },
     stats: keyed([
       { number: '5,000+', label: 'Students reached in the last 18 months' },
-      { number: '25+', label: 'Schools visited across Nigeria' },
+      { number: '27', label: 'Secondary schools visited across Nigeria' },
       { number: '200+', label: 'Young people at Purpose Conference 2025' },
       { number: '365', label: 'Days of mentorship for every enrolled teen' },
     ]),
@@ -213,7 +213,7 @@ export const documents = [
       cards: keyed([
         {
           kicker: 'Oluwatosin David-Sat', title: 'Speaking', subItalic: '& training',
-          line: 'For schools, churches and youth events', to: '/events#speaking',
+          line: 'For schools, churches and youth events', to: '/speaking',
           media: asVideo(clip(V.speaking, 6, 10, 75)),
         },
         {
@@ -233,7 +233,7 @@ export const documents = [
         },
         {
           kicker: 'Pure & Sane Foundation', title: '5,000+', sub: 'Students reached',
-          line: 'Outreach in 25+ schools across Nigeria', to: '/about#impact',
+          line: 'Outreach in 27 secondary schools across Nigeria', to: '/about#impact',
           media: asImage(IMG.foundation('Oluwatosin David-Sat speaking to students at a school outreach')),
         },
         {
@@ -262,7 +262,7 @@ export const documents = [
       title: 'Ready to help a young person thrive?',
       text: 'Whether it’s mentorship for your teenager, a speaking invitation, a school programme or a partnership, let’s talk.',
       primary: link('Join the mentorship', '/coaching#apply'),
-      secondary: link('Invite me to speak', '/events#invite'),
+      secondary: link('Invite me to speak', '/speaking#invite'),
     },
   },
 
@@ -307,7 +307,7 @@ export const documents = [
           title: 'How the work started',
           body: rich(
             'Through my direct work with secondary-school students, I kept meeting young people who didn’t know who they were, didn’t believe in themselves and didn’t know what to do with their lives.',
-            'That gave birth to Pure & Sane Impact Foundation, and to the outreach, education and mentorship that has now reached more than 5,000 students in over 25 schools across Nigeria.',
+            'That gave birth to Pure & Sane Impact Foundation, and to the outreach, education and mentorship that has now reached more than 5,000 students in 27 secondary schools across Nigeria.',
           ),
         },
         {
@@ -382,7 +382,7 @@ export const documents = [
       title: 'Help a teenager discover their assignment',
       text: 'Enrol your teenager in the 365-day mentorship, or invite me to speak to your school, church or youth group.',
       primary: link('Join the mentorship', '/coaching#apply'),
-      secondary: link('Invite me to speak', '/events#invite'),
+      secondary: link('Invite me to speak', '/speaking#invite'),
     },
     seo: {
       title: 'About Oluwatosin David-Sat | My Story',
@@ -434,7 +434,7 @@ export const documents = [
       title: 'Put the book in every student’s hands',
       text: 'Order copies for your students, youth group or staff, and invite Oluwatosin to speak at your book event or school assembly.',
       primary: link('Ask about bulk orders', 'email', { message: 'Bulk order: The Building Blocks for Teens' }),
-      secondary: link('Invite her to speak', '/events#invite'),
+      secondary: link('Invite her to speak', '/speaking#invite'),
     },
     seo: {
       title: 'Shop Books | The Building Blocks for Teens | Oluwatosin David-Sat',
@@ -496,8 +496,8 @@ export const documents = [
     schools: {
       eyebrow: 'Schools & organisations',
       title: 'Bring the message of purpose to your students',
-      text: 'Through Pure & Sane Impact Foundation, we’ve reached more than 5,000 students in over 25 schools across Nigeria.',
-      button: link('Invite Oluwatosin', '/events#invite'),
+      text: 'Through Pure & Sane Impact Foundation, we’ve reached more than 5,000 students in 27 secondary schools across Nigeria.',
+      button: link('Invite Oluwatosin', '/speaking#invite'),
       offers: keyed([
         { icon: 'mic', title: 'Talks & assemblies', text: 'High-energy sessions on identity, purpose, confidence and healthy choices for students of every age.' },
         { icon: 'people', title: 'Workshops & training', text: 'Practical sessions for students, teachers and parents’ forums that keep the conversation going after the talk.' },
@@ -580,7 +580,7 @@ export const documents = [
         'Parenting teenagers',
       ],
       audiences: 'students, youth groups, parents’ forums, teachers and conference delegates.',
-      button: link('Send an invitation', '/events#invite'),
+      button: link('Send an invitation', '/speaking#invite'),
       video: clip(V.speaking, 26, 10, 75),
       cardKicker: 'Watch',
       cardTitle: 'Oluwatosin',
@@ -740,7 +740,7 @@ export const documents = [
       { title: 'Mentorship Programme', body: 'A structured year-long journey for teenagers who want to grow into who they were made to be.', points: ['365-day structured programme', 'Small groups & personal guidance', 'Parents included'] },
     ],
     testimonialForm: { eyebrow: 'Share your story', title: 'Has this work touched your life?', text: 'Share a few words. With your permission we may feature it to encourage other families.' },
-    seo: { title: 'Impact | Oluwatosin David-Sat', description: '5,000+ students reached, 25+ schools, Purpose Conference and a growing movement for purposeful young people.' },
+    seo: { title: 'Impact | Oluwatosin David-Sat', description: '5,000+ students reached, 27 secondary schools, Purpose Conference and a growing movement for purposeful young people.' },
   },
   {
     _id: 'mediaPage', _type: 'mediaPage',

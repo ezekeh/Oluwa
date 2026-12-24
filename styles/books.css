@@ -29,6 +29,22 @@
 .audience b { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--crimson-700); }
 .audience p { margin-top: 10px; line-height: 1.5; color: rgba(27,19,32,.75); }
 
+/* Why parents should read it */
+.parents-why {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 96px); align-items: center;
+  margin-top: clamp(40px, 6vh, 72px); padding: clamp(26px, 3.4vw, 56px);
+  border-radius: var(--radius); background: var(--white);
+}
+.parents-why .h2 { margin-top: 14px; font-size: clamp(28px, 2.8vw, 46px); }
+.parents-why .lede { margin-top: 16px; }
+.parents-points { list-style: none; display: grid; gap: 14px; }
+.parents-points li { display: flex; gap: 12px; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.45; }
+.parents-points li::before { content: "✦"; flex-shrink: 0; color: var(--crimson-500); font-size: 12px; line-height: 26px; }
+.parents-why .actions { margin-top: 26px; }
+.btn--outline-dark { background: transparent; color: var(--paper-ink); border-color: rgba(27,19,32,.35); }
+.btn--outline-dark:hover { background: rgba(27,19,32,.06); border-color: var(--paper-ink); }
+@media (max-width: 900px) { .parents-why { grid-template-columns: 1fr; } }
+
 /* ───────────── Bookshop ───────────── */
 .shop { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
 .product { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--card); overflow: hidden; }

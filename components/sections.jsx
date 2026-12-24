@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { Img, Btn, Eyebrow, SmartLink, delay } from './ui'
 import { ArrowRight } from './Icons'
+import { LAUNCH_EXTRAS } from '@/lib/defaults'
 
 /** The four impact numbers (edited once, in Site settings). */
 export function Stats({ stats, className = '', style }) {
@@ -66,6 +67,48 @@ export function CardText({ kicker, title, sub, subItalic, line, autoSize = true 
 export const CardShell = ({ href, children, className = 'work-card' }) =>
   href ? <SmartLink className={className} href={href}>{children}</SmartLink> : <div className={className}>{children}</div>
 
+/** Home page only: who the book is for, what readers learn, why parents choose it, and how to get a copy. */
+function LaunchSales({ launch, book }) {
+  const learn = launch.learn?.length ? launch.learn : LAUNCH_EXTRAS.learn
+  const parentsWhy = launch.parentsWhy || LAUNCH_EXTRAS.parentsWhy
+  const buy = book.slug ? `/books?book=${encodeURIComponent(book.slug)}#checkout` : '/books#checkout'
+  return (
+    <>
+      <div className="launch-facts reveal" style={{ '--d': '.26s' }}>
+        {launch.chips?.length > 0 && (
+          <div>
+            <h3>{LAUNCH_EXTRAS.forLabel}</h3>
+            <ul className="launch-chips" aria-label="Who it’s for">
+              {launch.chips.map((c) => <li key={c}>{c}</li>)}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h3>{LAUNCH_EXTRAS.learnLabel}</h3>
+          <ul className="launch-learn">
+            {learn.map((l) => <li key={l}>{l}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>{LAUNCH_EXTRAS.parentsLabel}</h3>
+          <p>{parentsWhy}</p>
+        </div>
+      </div>
+      <div className="actions reveal" style={{ '--d': '.32s' }}>
+        <SmartLink className="btn btn--sun" href={buy}>
+          {LAUNCH_EXTRAS.buyLabel}
+          <ArrowRight />
+        </SmartLink>
+        <SmartLink className="btn btn--ghost" href="/books#order">{launch.orderLabel || 'Order your copy'}</SmartLink>
+        <SmartLink className="link-arrow launch-inside" href="/books#inside">
+          {launch.insideLabel || 'Inside the book'}
+          <ArrowRight />
+        </SmartLink>
+      </div>
+    </>
+  )
+}
+
 /**
  * The new-book launch: a section on the home page, or the top of the bookshop (hero).
  * All words come from "Book launch" in the editor; the cover comes from the chosen book.
@@ -99,17 +142,23 @@ export function Launch({ launch, hero = false, author }) {
           {hero && author && <p className="launch-by">by {author}</p>}
           {launch.subtitle && <p className={`launch-sub${reveal}`} style={hero ? undefined : delay(2)}>{launch.subtitle}</p>}
           {launch.text && <p className={`launch-text${reveal}`} style={hero ? undefined : { '--d': '.2s' }}>{launch.text}</p>}
-          <div className={`actions${reveal}`} style={hero ? undefined : { '--d': '.26s' }}>
-            <SmartLink className="btn btn--sun" href={onPage('order')}>
-              {launch.orderLabel || 'Order your copy'}
-              <ArrowRight />
-            </SmartLink>
-            <SmartLink className="btn btn--ghost" href={onPage('inside')}>{launch.insideLabel || 'Inside the book'}</SmartLink>
-          </div>
-          {launch.chips?.length > 0 && (
-            <ul className={`launch-chips${reveal}`} style={hero ? undefined : { '--d': '.32s' }} aria-label="Who it’s for">
-              {launch.chips.map((c) => <li key={c}>{c}</li>)}
-            </ul>
+          {hero ? (
+            <>
+              <div className="actions">
+                <SmartLink className="btn btn--sun" href={onPage('order')}>
+                  {launch.orderLabel || 'Order your copy'}
+                  <ArrowRight />
+                </SmartLink>
+                <SmartLink className="btn btn--ghost" href={onPage('inside')}>{launch.insideLabel || 'Inside the book'}</SmartLink>
+              </div>
+              {launch.chips?.length > 0 && (
+                <ul className="launch-chips" aria-label="Who it’s for">
+                  {launch.chips.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+              )}
+            </>
+          ) : (
+            <LaunchSales launch={launch} book={book} />
           )}
         </div>
         <div className="launch-art">

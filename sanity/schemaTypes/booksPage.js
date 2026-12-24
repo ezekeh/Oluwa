@@ -1,6 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { BookIcon } from '@sanity/icons/Book'
-import { line, para, rich, button, list, section } from './helpers'
+import { line, para, rich, button, list, lines, section } from './helpers'
 
 const titleAndText = (name, title, extra = []) => ({
   type: 'object',
@@ -49,6 +49,19 @@ export const booksPage = defineType({
           { maxItems: 4 },
         ),
         list('audiences', 'Who it’s for (cards)', [titleAndText('audience', 'Card')], { maxItems: 3 }),
+        defineField({
+          name: 'parents',
+          title: 'Why parents should read it',
+          type: 'object',
+          options: { collapsible: true, collapsed: false },
+          description: 'Shown after the "Who it’s for" cards. Leave empty to use the built-in text.',
+          fields: [
+            line('eyebrow', 'Small label'),
+            line('title', 'Headline', { max: 60 }),
+            para('text', 'Text', { max: 280 }),
+            lines('points', 'Reasons (short list)', { maxItems: 4 }),
+          ],
+        }),
       ],
       { group: 'inside', description: 'The top of this page (the big launch) is edited in "Book launch".' },
     ),

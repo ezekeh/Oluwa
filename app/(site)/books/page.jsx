@@ -4,6 +4,7 @@ import { getContent } from '@/lib/fetch'
 import { BOOKS_QUERY } from '@/lib/queries'
 import { siteMetadata } from '@/lib/metadata'
 import { mailto, whatsappLink } from '@/lib/links'
+import { BOOKS_PARENTS } from '@/lib/defaults'
 import { Btn, Eyebrow, Img, RichText, delay } from '@/components/ui'
 import { Launch } from '@/components/sections'
 import { FormShell, Field, Consent } from '@/components/Forms'
@@ -50,6 +51,8 @@ export default async function BooksPage() {
   const { page = {}, settings = {}, launch, books = [] } = await getContent(BOOKS_QUERY)
   const contact = { email: settings.email, whatsapp: settings.whatsapp }
   const { inside = {}, shop = {}, order = {}, bulk = {} } = page
+  const parents = { ...BOOKS_PARENTS, ...Object.fromEntries(Object.entries(inside.parents || {}).filter(([, v]) => v && (!Array.isArray(v) || v.length))) }
+  const launchSlug = launch?.book?.slug
 
   return (
     <>
@@ -89,6 +92,24 @@ export default async function BooksPage() {
             ))}
           </ul>
         )}
+        <div className="parents-why reveal">
+          <div>
+            <Eyebrow style={{ color: 'var(--crimson-700)' }}>{parents.eyebrow}</Eyebrow>
+            <h3 className="h2">{parents.title}</h3>
+            {parents.text && <p className="lede">{parents.text}</p>}
+          </div>
+          <div>
+            {parents.points?.length > 0 && (
+              <ul className="parents-points">
+                {parents.points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            )}
+            <div className="actions">
+              {launchSlug && <a className="btn btn--dark" href={`/books?book=${encodeURIComponent(launchSlug)}#checkout`}>Buy online</a>}
+              <a className="btn btn--outline-dark" href="#order">Request a copy</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="section" id="shop" aria-labelledby="shop-title">

@@ -3,12 +3,16 @@ import { getContent } from '@/lib/fetch'
 import { HOME_QUERY } from '@/lib/queries'
 import { hrefOf } from '@/lib/links'
 import { imageUrl, imageSrcSet, imageSize, hotspotPosition } from '@/lib/image'
-import { Btn, Eyebrow, SmartLink, Img, Media, PreviewVideo, Lines, playsVideo } from '@/components/ui'
+import { HOME_PATHS, HOME_EXPERTISE } from '@/lib/defaults'
+import { Btn, Eyebrow, SmartLink, Img, Media, PreviewVideo, Lines, playsVideo, delay } from '@/components/ui'
 import { Stats, CtaBand, CardText, CardShell, Launch, ShelfBook } from '@/components/sections'
-import { ChevronLeft, ChevronRight, Play } from '@/components/Icons'
+import { ArrowRight, ChevronLeft, ChevronRight, Play } from '@/components/Icons'
 import '@/styles/home.css'
 
 export const revalidate = 60 // seconds: how quickly published changes appear
+
+// Headlines longer than this are set a little smaller so they still fit on one screen.
+const isLong = (text) => String(text || '').replace(/\s+/g, ' ').trim().length > 50
 
 function Hero({ hero = {}, event = {} }) {
   const photo = hero.image
@@ -52,9 +56,12 @@ function Hero({ hero = {}, event = {} }) {
         <div className="hero-shade" aria-hidden="true" />
 
         <div className="hero-copy">
-          <h1 className="hero-title"><Lines text={hero.headline} /></h1>
+          <h1 className={isLong(hero.headline) ? 'hero-title hero-title--long' : 'hero-title'}><Lines text={hero.headline} /></h1>
           {hero.subtitle && <p className="hero-sub">{hero.subtitle}</p>}
-          <Btn link={hero.button} className="pill hero-cta" />
+          <div className="hero-actions">
+            <Btn link={hero.button} className="pill hero-cta" />
+            <Btn link={hero.secondary} className="pill hero-cta hero-cta--ghost" />
+          </div>
         </div>
 
         {event.video?.url && (
@@ -76,6 +83,39 @@ function Hero({ hero = {}, event = {} }) {
           </button>
         )}
       </div>
+    </section>
+  )
+}
+
+/** "How can I help you?": one card per kind of visitor, each with its next step. */
+function Paths({ paths = {}, contact }) {
+  const cards = paths.cards?.length ? paths.cards : HOME_PATHS.cards
+  return (
+    <section className="section section--tight paths" id="start" aria-labelledby="paths-title">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{paths.eyebrow || HOME_PATHS.eyebrow}</Eyebrow>
+          <h2 className="h2" id="paths-title">{paths.title || HOME_PATHS.title}</h2>
+        </div>
+      </div>
+      <ul className="paths-grid">
+        {cards.map((card, i) => {
+          const href = hrefOf(card.link, contact)
+          const body = (
+            <>
+              <span className="path-who">{card.who}</span>
+              <span className="path-title">{card.title}</span>
+              {card.text && <span className="path-text">{card.text}</span>}
+              {href && card.link?.label && <span className="path-go">{card.link.label}<ArrowRight /></span>}
+            </>
+          )
+          return (
+            <li key={card._key || i} className="reveal" style={delay(i, 0.06)}>
+              {href ? <SmartLink href={href} className="path-card">{body}</SmartLink> : <div className="path-card">{body}</div>}
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -128,6 +168,9 @@ function Meet({ meet = {}, stats, contact }) {
           <Eyebrow className="reveal">{meet.eyebrow}</Eyebrow>
           <h2 className="h2 reveal" id="meet-title" style={{ '--d': '.06s' }}>{meet.title}</h2>
           {meet.text && <p className="lede reveal" style={{ '--d': '.12s' }}>{meet.text}</p>}
+          <ul className="ticks meet-expertise reveal" style={{ '--d': '.15s' }} aria-label="Experience">
+            {(meet.expertise?.length ? meet.expertise : HOME_EXPERTISE).map((item) => <li key={item}>{item}</li>)}
+          </ul>
           <div className="actions reveal" style={{ '--d': '.18s' }}>
             <Btn link={meet.primary} contact={contact} arrow />
             <Btn link={meet.secondary} contact={contact} className="btn btn--ghost" />
@@ -147,6 +190,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero hero={page.hero} event={page.event} />
+      <Paths paths={page.paths} contact={contact} />
       <WhatIDo work={page.work} contact={contact} />
       {launch?.showOnHome && <Launch launch={launch} />}
       <Meet meet={page.meet} stats={settings.stats} contact={contact} />

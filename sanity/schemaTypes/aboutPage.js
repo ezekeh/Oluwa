@@ -57,6 +57,33 @@ export const aboutPage = defineType({
     ),
 
     section(
+      'experience',
+      'Experience & expertise (cards after the quick facts)',
+      [
+        line('eyebrow', 'Small label'),
+        line('title', 'Headline', { max: 60 }),
+        list(
+          'items',
+          'Cards',
+          [
+            {
+              type: 'object',
+              name: 'expertise',
+              fields: [
+                defineField({ name: 'icon', title: 'Icon', type: 'string', options: { list: FACT_ICONS } }),
+                line('title', 'Title', { required: true, max: 50 }),
+                para('text', 'Text', { max: 200 }),
+              ],
+              preview: { select: { title: 'title', subtitle: 'text' } },
+            },
+          ],
+          { maxItems: 6, description: 'Her professional journey: roles, coaching, speaking, the foundation, books, her approach. Leave empty to use the built-in six cards.' },
+        ),
+      ],
+      { group: 'hero' },
+    ),
+
+    section(
       'story',
       'My full story',
       [

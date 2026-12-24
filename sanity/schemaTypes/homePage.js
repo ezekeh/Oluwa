@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { HomeIcon } from '@sanity/icons/Home'
 import { DESTINATIONS } from '../../lib/links'
-import { line, para, button, photo, video, list, section } from './helpers'
+import { line, para, button, photo, video, list, lines, section } from './helpers'
 
 // "Goes to" for things that are themselves links (cards), so they don't need button text.
 export const destinationFields = [
@@ -53,12 +53,13 @@ export const homePage = defineType({
       [
         para('headline', 'Headline', {
           required: true,
-          max: 50,
+          max: 100,
           rows: 3,
-          description: 'Press Enter to start a new line. Three short lines fit best.',
+          description: 'Up to 100 characters. Press Enter to start a new line. Longer headlines are set a little smaller so they still fit.',
         }),
         para('subtitle', 'Text under the headline', { max: 110 }),
-        button('button', 'Button'),
+        button('button', 'Main button', { description: 'e.g. "Invite Me to Speak" → Speaking.' }),
+        button('secondary', 'Second button', { description: 'e.g. "Explore My Programmes" → Coaching.' }),
         photo('image', 'Background photo', { required: true, description: 'A wide (landscape) photo. Drag the hotspot onto her face.' }),
         photo('phoneImage', 'Phone version of the photo (optional)', {
           description: 'A tall (portrait) photo for phones. If empty, the background photo is cropped automatically.',
@@ -81,6 +82,35 @@ export const homePage = defineType({
     ),
 
     section(
+      'paths',
+      'How can I help you? (one card per kind of visitor)',
+      [
+        line('eyebrow', 'Small label'),
+        line('title', 'Section headline', { max: 50 }),
+        list(
+          'cards',
+          'Cards',
+          [
+            {
+              type: 'object',
+              name: 'pathCard',
+              title: 'Card',
+              fields: [
+                line('who', 'Who it’s for', { required: true, max: 30, description: 'e.g. "Parents", "Schools", "Conference organisers".' }),
+                line('title', 'What they can do', { required: true, max: 40 }),
+                para('text', 'One line about it', { max: 110 }),
+                button('link', 'Button'),
+              ],
+              preview: { select: { title: 'who', subtitle: 'title' } },
+            },
+          ],
+          { maxItems: 6, description: 'Shown right under the top of the page. Leave empty to use the built-in five cards.' },
+        ),
+      ],
+      { group: 'hero' },
+    ),
+
+    section(
       'work',
       'What I do',
       [
@@ -98,6 +128,10 @@ export const homePage = defineType({
         line('eyebrow', 'Small label'),
         para('title', 'Headline', { max: 90 }),
         para('text', 'Text', { rows: 5 }),
+        lines('expertise', 'Experience (short list under the text)', {
+          maxItems: 6,
+          description: 'Her professional background at a glance, e.g. "Former teacher, counsellor & Vice Principal".',
+        }),
         photo('photo', 'Photo'),
         line('caption', 'Photo caption', { max: 40 }),
         button('primary', 'Main button', { description: 'Tip: point it to "About → My story".' }),

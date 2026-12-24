@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { getContent } from '@/lib/fetch'
 import { ABOUT_QUERY } from '@/lib/queries'
 import { siteMetadata } from '@/lib/metadata'
+import { ABOUT_EXPERIENCE } from '@/lib/defaults'
 import { Btn, Eyebrow, Img, RichText, delay } from '@/components/ui'
 import { Stats, CtaBand } from '@/components/sections'
 import { ArrowDown, PickIcon } from '@/components/Icons'
@@ -63,6 +64,30 @@ function Story({ story = {} }) {
   )
 }
 
+/** Her professional journey at a glance: roles, coaching, speaking, foundation, books, approach. */
+function Experience({ experience = {} }) {
+  const items = experience.items?.length ? experience.items : ABOUT_EXPERIENCE.items
+  return (
+    <section className="section section--tight" id="experience" aria-labelledby="experience-title">
+      <div className="section-head">
+        <div>
+          <Eyebrow>{experience.eyebrow || ABOUT_EXPERIENCE.eyebrow}</Eyebrow>
+          <h2 className="h2" id="experience-title">{experience.title || ABOUT_EXPERIENCE.title}</h2>
+        </div>
+      </div>
+      <ul className="expertise">
+        {items.map((item, i) => (
+          <li key={item._key || i} className="belief reveal" style={delay(i, 0.06)}>
+            <PickIcon name={item.icon} />
+            <h3>{item.title}</h3>
+            {item.text && <p>{item.text}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default async function AboutPage() {
   const { page = {}, settings = {} } = await getContent(ABOUT_QUERY)
   const contact = { email: settings.email, whatsapp: settings.whatsapp }
@@ -94,6 +119,8 @@ export default async function AboutPage() {
           ))}
         </ul>
       )}
+
+      <Experience experience={page.experience} />
 
       <Story story={page.story} />
 

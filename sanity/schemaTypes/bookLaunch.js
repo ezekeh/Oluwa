@@ -31,6 +31,8 @@ export const bookLaunch = defineType({
     line('subtitle', 'Subtitle', { max: 80 }),
     para('text', 'Description', { max: 260 }),
     lines('chips', 'Who it’s for (small tags)', { maxItems: 4 }),
+    lines('learn', 'What readers learn (home page)', { maxItems: 4, description: 'Three short points work best. Leave empty to use the built-in ones.' }),
+    para('parentsWhy', 'Why parents choose it (home page)', { max: 240, description: 'One or two sentences for parents. Leave empty to use the built-in text.' }),
     line('orderLabel', 'Order button text', { initialValue: 'Order your copy' }),
     line('insideLabel', 'Second button text', { initialValue: 'Inside the book' }),
     line('sealText', 'Text around the round "NEW" seal', { max: 24, initialValue: 'NEW RELEASE • OUT NOW' }),
