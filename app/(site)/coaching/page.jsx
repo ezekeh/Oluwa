@@ -6,7 +6,7 @@ import { siteMetadata } from '@/lib/metadata'
 import { mailto, whatsappLink } from '@/lib/links'
 import { Btn, Eyebrow, Img, Media, delay } from '@/components/ui'
 import { ArrowRight, Mail, PickIcon, WhatsApp } from '@/components/Icons'
-import { FormShell, Field, ContactFields, Consent } from '@/components/Forms'
+import { MentorshipApply } from '@/components/MentorshipApply'
 import '@/styles/coaching.css'
 
 export const revalidate = 60
@@ -20,7 +20,7 @@ const Ticks = ({ items, style }) =>
   ) : null
 
 export default async function CoachingPage() {
-  const { page = {}, settings = {} } = await getContent(COACHING_QUERY)
+  const { page = {}, settings = {}, mentorship: programme = {} } = await getContent(COACHING_QUERY)
   const contact = { email: settings.email, whatsapp: settings.whatsapp }
   const { hero = {}, mentorship = {}, parents = {}, schools = {}, apply = {} } = page
   const programmes = apply.programmes?.length ? apply.programmes : ['365-day mentorship programme']
@@ -156,15 +156,7 @@ export default async function CoachingPage() {
             </div>
           </div>
           <div className="apply-card">
-            <FormShell kind="mentorshipRequest" submitLabel="Send application" contact={contact}>
-              <Field name="programme" label="I’m interested in" options={programmes} required full />
-              <ContactFields />
-              <Field name="teenName" label="Teenager’s first name" placeholder="If applying for a teen" />
-              <Field name="teenAge" label="Teenager’s age" type="number" inputMode="numeric" min="5" max="30" />
-              <Field name="city" label="City" autoComplete="address-level2" />
-              <Field name="message" label="What would you like help with?" type="textarea" full required placeholder="A few lines about your teenager, your family or your school…" />
-              <Consent />
-            </FormShell>
+            <MentorshipApply programmes={programmes} pricing={programme?.pricing} contact={contact} />
           </div>
         </div>
       </section>

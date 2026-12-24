@@ -305,6 +305,7 @@ ul[role="list"], ol[role="list"] { list-style: none; }
   font-size: clamp(40px, 4.4vw, 76px); line-height: .9; letter-spacing: -.01em;
 }
 .stat span { display: block; margin-top: 12px; font-size: clamp(14px, 1vw, 16px); line-height: 1.4; color: var(--muted); }
+.section--paper .stats { color: var(--white); } /* dark tiles on a cream section keep light text */
 
 /* ───────────── Inner-page hero ───────────── */
 .page-hero { padding: 0 var(--gutter) var(--gutter); }
@@ -327,6 +328,11 @@ ul[role="list"], ol[role="list"] { list-style: none; }
 .page-hero .display { margin-top: 18px; max-width: 15ch; }
 .page-hero .lede { margin-top: clamp(14px, 2.4vh, 26px); max-width: 44ch; }
 .page-hero .actions { margin-top: clamp(20px, 3.6vh, 40px); }
+/* Text-only page tops (Speaking, Partnerships, Impact, Media, Blog…): some room under the
+   menu, and the words lined up with the sections below instead of hugging the screen edge. */
+.page-hero > .section-head { padding-top: clamp(16px, 4vh, 48px); }
+.page-hero > .section-head,
+.page-hero > .stats { margin-inline: calc(var(--edge) - var(--gutter)); }
 
 /* ───────────── Split hero (About, Coaching): words left, photo right ───────────── */
 .split-hero-card {
@@ -356,7 +362,8 @@ ul[role="list"], ol[role="list"] { list-style: none; }
 
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .split-hero-card { grid-template-columns: 1fr; min-height: 0; }
-  .split-hero-photo { order: -1; min-height: 0; aspect-ratio: 4 / 4.2; max-height: 70svh; }
+  /* width: 100% keeps the photo edge to edge when the height cap kicks in (tall tablets) */
+  .split-hero-photo { order: -1; width: 100%; min-height: 0; aspect-ratio: 4 / 4.2; max-height: 70svh; }
   .split-hero-photo::after { background: linear-gradient(to top, var(--plum-900) 0%, rgba(34,9,58,0) 40%); }
 }
 
@@ -472,6 +479,14 @@ ul[role="list"], ol[role="list"] { list-style: none; }
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .work-play svg { width: 40%; height: 40%; margin-left: 8%; }
+
+/* ───────────── Featured blog post: picture beside the words, stacked on phones ───────────── */
+.feature-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.feature-card-media { min-height: 360px; }
+@media (max-width: 760px) {
+  .feature-card { grid-template-columns: 1fr; }
+  .feature-card-media { min-height: 0; }
+}
 
 /* ───────────── Book covers (transparent cut-outs) ───────────── */
 .book-img { display: block; width: 100%; height: auto; aspect-ratio: 1125 / 1660; object-fit: contain; }
@@ -702,16 +717,25 @@ ul[role="list"], ol[role="list"] { list-style: none; }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ───────────── Responsive ───────────── */
+/* Laptops: the full menu plus both header buttons need about 1,550px. Below that the
+   "Invite to speak" link steps aside (it's also under Events and in the phone menu),
+   so the header never pushes past the edge of the screen (1280, 1366, 1440px laptops). */
+@media (max-width: 1560px) {
+  .text-link { display: none; }
+}
 /* Narrower laptops: tighter menu spacing so every label stays on one line. */
 @media (max-width: 1320px) {
-  .nav { gap: 24px; }
-  .menu { gap: 20px; }
+  .nav { gap: 20px; }
+  .menu { gap: 18px; }
   .nav-actions { gap: 18px; }
 }
-@media (max-width: 1180px) {
-  .nav-main, .text-link { display: none; }
+/* Below this the full menu no longer fits: switch to the menu button. */
+@media (max-width: 1240px) {
+  .nav-main { display: none; }
   .burger { display: grid; }
   .nav-actions { margin-left: auto; }
+}
+@media (max-width: 1180px) {
   .footer-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {

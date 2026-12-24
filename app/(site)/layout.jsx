@@ -33,6 +33,15 @@ export default async function SiteLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://cdn.sanity.io" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: s?.siteName || 'Oluwatosin David-Sat',
+          url: process.env.NEXT_PUBLIC_SITE_URL || 'https://tosindavidsat.com.ng',
+          description: s?.description,
+          email: s?.email,
+          jobTitle: 'Youth Development Coach, Mentor, Speaker and Author',
+        }).replace(/</g, '\\u003c') }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>

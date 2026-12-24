@@ -32,6 +32,12 @@ export default function Footer({ settings: s = {} }) {
               <li><Link href="/books">Shop Books</Link></li>
               <li><Link href="/coaching">Coaching</Link></li>
               <li><Link href="/events">Events</Link></li>
+              <li><Link href="/purpose-conference">Purpose Conference</Link></li>
+              <li><Link href="/speaking">Speaking</Link></li>
+              <li><Link href="/impact">Impact</Link></li>
+              <li><Link href="/partnership">Partnerships</Link></li>
+              <li><Link href="/media">Media &amp; press</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>

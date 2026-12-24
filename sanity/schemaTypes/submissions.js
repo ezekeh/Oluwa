@@ -16,7 +16,7 @@ export const SUBMISSION_ICONS = {
   mentorshipRequest: UsersIcon,
   speakingInvitation: MicrophoneIcon,
   contactMessage: EnvelopeIcon,
-  bookOrder: BasketIcon,
+  bookOrderRequest: BasketIcon,
   newsletterSignup: BellIcon,
 }
 

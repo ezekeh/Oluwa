@@ -3,11 +3,12 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { projectId, dataset, apiVersion } from './sanity/env'
-import { schemaTypes, SINGLETONS, SUBMISSION_TYPES } from './sanity/schemaTypes'
+import { schemaTypes, SINGLETONS, SUBMISSION_TYPES, LEAD_TYPES } from './sanity/schemaTypes'
 import { structure } from './sanity/structure'
+import { acceptApplicationAction } from './sanity/documentActions/AcceptApplication'
 
-// Only the website's forms create submissions; editors can read and delete them.
-const NOT_CREATABLE = [...SINGLETONS, ...SUBMISSION_TYPES]
+// Only the website's forms and checkout create these; editors can read and delete them.
+const NOT_CREATABLE = [...SINGLETONS, ...SUBMISSION_TYPES, ...LEAD_TYPES]
 
 export default defineConfig({
   name: 'default',
@@ -27,8 +28,9 @@ export default defineConfig({
     actions: (actions, { schemaType }) => {
       if (SINGLETONS.includes(schemaType))
         return actions.filter(({ action }) => ['publish', 'discardChanges', 'restore'].includes(action))
-      if (SUBMISSION_TYPES.includes(schemaType)) return actions.filter(({ action }) => action === 'delete')
-      return actions
+      if ([...SUBMISSION_TYPES, ...LEAD_TYPES].includes(schemaType))
+        return [acceptApplicationAction, ...actions.filter(({ action }) => action === 'delete')]
+      return [acceptApplicationAction, ...actions]
     },
     newDocumentOptions: (options) => options.filter(({ templateId }) => !NOT_CREATABLE.includes(templateId)),
   },

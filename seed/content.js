@@ -128,6 +128,10 @@ export const documents = [
       'The Building Blocks for Teens by Oluwatosin David-Sat: a teenager walking a winding path towards a red sunset'),
     tile: 'crimson',
     order: 1,
+    price: '₦5,000',
+    hardCopyPrice: '₦5,000',
+    softCopyPrice: '₦3,500',
+    available: true,
   },
   {
     _id: 'book-focus-tracker',
@@ -142,6 +146,10 @@ export const documents = [
     cover: img('book_focus_tracker', 1200, 1768, 'webp', 'Cover of The Focus Tracker'),
     tile: 'magenta',
     order: 2,
+    price: '₦1,000',
+    hardCopyPrice: '₦0',
+    softCopyPrice: '₦1,000',
+    available: true,
   },
   {
     _id: 'book-before-you-hand-over-the-phone',
@@ -155,6 +163,10 @@ export const documents = [
     cover: img('book_before_you_hand_over_the_phone', 1200, 1771, 'webp', 'Cover of Before You Hand Over the Phone'),
     tile: 'purple',
     order: 3,
+    price: 'Free',
+    hardCopyPrice: '₦0',
+    softCopyPrice: '₦0',
+    available: true,
   },
 
   {
@@ -665,5 +677,143 @@ export const documents = [
       title: 'Privacy Policy | Oluwatosin David-Sat',
       description: 'What we collect through the forms on this website, why, how long we keep it, and how to ask us to delete it.',
     },
+  },
+
+  // ── Mentorship pricing (used by online applications & instalments) ──
+  {
+    _id: 'mentorshipProgramme',
+    _type: 'mentorshipProgramme',
+    title: 'Teen Mentorship Programme',
+    pricing: {
+      amount: 100000,
+      installments: [
+        { _key: 'inst1', amount: 50000, dueAfterMonths: 0, label: 'First instalment' },
+        { _key: 'inst2', amount: 50000, dueAfterMonths: 6, label: 'Second instalment' },
+      ],
+      note: 'Covers all sessions, resources and community access. Pay in full or split into two instalments.',
+    },
+  },
+
+  // ── Editorial pages & collections (v1 parity) ──
+  {
+    _id: 'blogPage', _type: 'blogPage',
+    seo: { title: 'Blog | Oluwatosin David-Sat', description: 'Practical articles on purpose, identity, mentoring and raising strong young people.' },
+  },
+  {
+    _id: 'speakingPage', _type: 'speakingPage',
+    hero: {
+      eyebrow: 'Speaking',
+      title: 'Invite Oluwatosin to speak to your audience',
+      text: 'High-energy, faith-rooted, practical sessions for schools, churches, conferences and youth organisations — shaped by years as a teacher, counsellor and Vice Principal.',
+    },
+    topics: [
+      { title: 'Purpose & Identity', text: 'Helping young people discover who they are and why they matter.' },
+      { title: 'Self-Esteem', text: 'Building a healthy sense of worth that isn’t swayed by others.' },
+      { title: 'Peer Pressure', text: 'Empowering teenagers to stand firm under social pressure.' },
+      { title: 'Healthy Relationships', text: 'Building friendships and relationships rooted in respect and values.' },
+      { title: 'Raising Children with Purpose', text: 'Practical guidance for parents raising intentional, godly children.' },
+      { title: 'Teenage Choices & Consequences', text: 'How the choices of today shape the future, and how to choose well.' },
+    ],
+    invite: { eyebrow: 'Speaking invitation', title: 'Tell us about your event', text: 'Share a few details and the team will get back to you about availability, topics and fit.' },
+    seo: { title: 'Speaking | Oluwatosin David-Sat', description: 'Book Oluwatosin David-Sat as a youth-development speaker for schools, churches and conferences.' },
+  },
+  {
+    _id: 'conferencePage', _type: 'conferencePage',
+    hero: {
+      eyebrow: 'The annual gathering',
+      title: 'Purpose Conference',
+      text: 'An annual youth purpose-development conference helping young people gain clarity about identity, purpose and their future.',
+    },
+    whyCreated: 'Purpose Conference exists because too many talented young people are drifting through their teenage years without clarity, direction or a plan. The conference gathers them in one room to change that.',
+    seo: { title: 'Purpose Conference | Oluwatosin David-Sat', description: 'The annual youth purpose-development conference helping young people find clarity on identity and purpose.' },
+  },
+  {
+    _id: 'impactPage', _type: 'impactPage',
+    hero: {
+      eyebrow: 'Impact',
+      title: 'A growing movement for purposeful young people',
+      text: 'Every number is a young person who heard, maybe for the first time, that their life carries an assignment worth discovering.',
+    },
+    initiatives: [
+      { title: 'School Outreach', body: 'Through Pure & Sane Impact Foundation, we take purpose education directly into secondary schools.', points: ['Identity & self-esteem sessions', 'Peer pressure & healthy choices', 'Free resources for students'] },
+      { title: 'Purpose Conference', body: 'An annual gathering giving teenagers clarity about identity, purpose and their future.', points: ['Annual youth conference', '200+ young people gathered', 'A growing movement'] },
+      { title: 'Mentorship Programme', body: 'A structured year-long journey for teenagers who want to grow into who they were made to be.', points: ['365-day structured programme', 'Small groups & personal guidance', 'Parents included'] },
+    ],
+    testimonialForm: { eyebrow: 'Share your story', title: 'Has this work touched your life?', text: 'Share a few words. With your permission we may feature it to encourage other families.' },
+    seo: { title: 'Impact | Oluwatosin David-Sat', description: '5,000+ students reached, 25+ schools, Purpose Conference and a growing movement for purposeful young people.' },
+  },
+  {
+    _id: 'mediaPage', _type: 'mediaPage',
+    hero: { eyebrow: 'Media & Press', title: 'Interviews, features & the work in the news', text: 'Press about the work, talks and appearances — plus how to book Oluwatosin for your platform.' },
+    pressKit: { title: 'Media enquiries', text: 'For podcasts, TV, radio, print, panels or collaborations, share a few details and the team will respond.' },
+    seo: { title: 'Media & Press | Oluwatosin David-Sat', description: 'Interviews, features and news about Oluwatosin David-Sat and Pure & Sane Impact Foundation.' },
+  },
+  {
+    _id: 'partnershipPage', _type: 'partnershipPage',
+    hero: {
+      eyebrow: 'Partnerships',
+      title: 'Partner with the work. Change a young person’s story.',
+      text: 'This work grows through people and organisations who believe young people deserve clarity, confidence and purpose.',
+    },
+    paths: [
+      { id: 'conference', title: 'Conference Partnership', body: 'Sponsor a student to attend, underwrite an edition of Purpose Conference, provide a venue or resources, or support our speaker line-up.', points: ['Sponsor student attendance', 'Theme or stage sponsorship', 'Venue & logistics support'] },
+      { id: 'books', title: 'Book Sponsorship & Bulk Orders', body: 'Schools, churches and organisations can buy our books in bulk — or sponsor copies so teenagers who can’t afford them still get to read.', points: ['Bulk school / church orders', 'Sponsor copies for students', 'Author visits on purchase'] },
+      { id: 'outreach', title: 'Outreach & Foundation Support', body: 'Partner with Pure & Sane Impact Foundation to take purpose education into more secondary schools and communities.', points: ['School programme sponsorship', 'Grants & in-kind support', 'Volunteer & resource support'] },
+    ],
+    seo: { title: 'Partnership | Oluwatosin David-Sat', description: 'Partner with Oluwatosin David-Sat and Pure & Sane Impact Foundation: conference sponsorship, book bulk orders and outreach.' },
+  },
+  {
+    _id: 'workWithMePage', _type: 'workWithMePage',
+    seo: { title: 'Work With Me | Oluwatosin David-Sat', description: 'Speaking, mentorship, conferences, books and partnerships — ways to build purposeful young people together.' },
+  },
+  {
+    _id: 'category-purpose', _type: 'category', title: 'Purpose & Identity', slug: { _type: 'slug', current: 'purpose-identity' } },
+  {
+    _id: 'category-parenting', _type: 'category', title: 'Parenting Teens', slug: { _type: 'slug', current: 'parenting-teens' } },
+  {
+    _id: 'post-purpose-and-identity', _type: 'post', title: 'Purpose is the best protection', slug: { _type: 'slug', current: 'purpose-is-the-best-protection' },
+    excerpt: 'A list of don’ts rarely changes a heart. When a teenager knows who they are, peer pressure loses its grip.',
+    publishedAt: '2026-10-12T10:00:00.000Z',
+    category: ref('category-purpose'),
+    cover: IMG.story('Young people listening closely at the Purpose Conference'),
+    body: rich(
+      'Every teenager carries an assignment worth discovering. I don’t believe in raising young people on a list of don’ts. When a young person knows who they are and where they are going, peer pressure loses its grip, discipline becomes natural and healthy choices follow.',
+      'That is why our work begins with identity, not rules. A teenager who is convinced of their worth does not need to chase approval in the wrong places. They can recognise the voice of their own calling above the noise of the crowd.',
+      'If you are raising or mentoring a teenager, start with the conversation about who they are, not only about what they should avoid. It changes everything.',
+    ),
+  },
+  {
+    _id: 'post-hand-over-the-phone', _type: 'post', title: 'Before you hand over the phone', slug: { _type: 'slug', current: 'before-you-hand-over-the-phone' },
+    excerpt: 'Practical questions for parents before giving a teenager a smartphone, and how to walk with them after.',
+    publishedAt: '2026-09-20T10:00:00.000Z',
+    category: ref('category-parenting'),
+    body: rich(
+      'A phone is not just a device; it is a doorway into a world our teenagers will navigate with or without us. The goal is not fear, but preparation.',
+      'Before you hand one over, talk about character, boundaries, privacy and who they can come to when something feels wrong. Then keep the conversation going — the first conversation is the beginning, not the finish line.',
+    ),
+  },
+  {
+    _id: 'testimonial-1', _type: 'testimonial',
+    name: 'A parent', role: 'Parent of a teenager in the mentorship programme',
+    quote: 'I have watched my child grow in confidence and clarity. The conversations at home are different now — calmer, more honest, and full of purpose.',
+    relatesTo: 'mentorship', featured: true, approved: true,
+  },
+  {
+    _id: 'testimonial-2', _type: 'testimonial',
+    name: 'A school leader', role: 'Secondary school administrator',
+    quote: 'The talk spoke to our students where they actually are. They left talking about identity and purpose, not just about rules.',
+    relatesTo: 'speaking', featured: true, approved: true,
+  },
+  {
+    _id: 'conference-edition-2026', _type: 'conferenceEdition',
+    name: 'Purpose Conference 2.0', year: '2026', theme: 'Identity, purpose and a generation that knows why they matter',
+    description: 'A gathering of young people for talks, honest conversations and moments of breakthrough.',
+    impactStats: keyed([{ value: '200+', label: 'Young people gathered' }, { value: '25+', label: 'Schools represented' }]),
+    featured: true,
+  },
+  {
+    _id: 'speaking-engagement-1', _type: 'speakingEngagement',
+    title: 'Identity & Purpose Assembly', organiser: 'Secondary school outreach', location: 'Abuja, Nigeria',
+    description: 'A session with students on identity, confidence and healthy choices.', featured: true,
   },
 ]

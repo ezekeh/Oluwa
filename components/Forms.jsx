@@ -10,9 +10,13 @@ import { usePathname } from 'next/navigation'
 import { FORMS, CONSENT_TEXT, validate, summaryLines } from '@/lib/forms'
 import { submitForm } from '@/lib/submitForm'
 import { whatsappLink, mailto } from '@/lib/links'
+import { numberOnly } from '@/lib/numberInput'
 import { WhatsApp } from './Icons'
 
 const Errors = createContext({})
+// For forms that send their answers their own way (the coaching application) but still want
+// the messages under each field: <FieldErrors value={errors}> … </FieldErrors>
+export const FieldErrors = Errors.Provider
 
 export function FormShell({
   kind,
@@ -77,18 +81,13 @@ export function FormShell({
       whatsappOrder?.number &&
       whatsappLink(whatsappOrder.number, [whatsappOrder.intro, '', ...summaryLines(kind, state.values)].join('\n'))
     return (
-      <div className="form-thanks" role="status" tabIndex={-1} ref={thanksRef}>
-        <span className="form-thanks-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-        </span>
-        <h3>{t.title}</h3>
-        <p>{t.text}</p>
+      <ThanksCard ref={thanksRef} title={t.title} text={t.text}>
         {order && (
           <a className="btn btn--whatsapp" href={order} target="_blank" rel="noopener">
             <WhatsApp /> Send order on WhatsApp
           </a>
         )}
-      </div>
+      </ThanksCard>
     )
   }
 
@@ -129,8 +128,22 @@ export function FormShell({
   )
 }
 
+/** The tick and message shown in place of a form once it has been sent. */
+export function ThanksCard({ ref, title, text, children }) {
+  return (
+    <div className="form-thanks" role="status" tabIndex={-1} ref={ref}>
+      <span className="form-thanks-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {children}
+    </div>
+  )
+}
+
 // Hidden from people (and screen readers); bots fill it in and get ignored.
-function Honeypot() {
+export function Honeypot() {
   return (
     <div className="hp" aria-hidden="true">
       <label>
@@ -157,6 +170,7 @@ export function Field({
   max,
   defaultValue,
   required,
+  onChange,
 }) {
   const id = useId()
   const error = useContext(Errors)[name]
@@ -170,6 +184,7 @@ export function Field({
     placeholder,
     autoComplete,
     defaultValue,
+    onChange,
   }
 
   let control
@@ -181,6 +196,15 @@ export function Field({
     )
   } else if (type === 'textarea') {
     control = <textarea {...common} />
+  } else if (type === 'number') {
+    // Counts and ages: a plain box with the number keypad that only takes digits.
+    // (A browser "number" box lets letters or "e", "+", "-" through, depending on the browser.)
+    control = (
+      <input {...common} {...numberOnly('digits')} type="text" inputMode="numeric" pattern="[0-9]*" maxLength={max ? String(max).length : 6} />
+    )
+  } else if (type === 'tel') {
+    // Phone / WhatsApp numbers: digits, spaces and a leading + only.
+    control = <input {...common} {...numberOnly('phone')} type="tel" inputMode={inputMode || 'tel'} maxLength={20} />
   } else {
     control = <input {...common} type={type} inputMode={inputMode} min={min} max={max} />
   }

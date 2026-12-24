@@ -31,7 +31,7 @@ export default function Header({ siteName, bar, books = [] }) {
   const menu = [
     {
       label: 'About', href: '/about',
-      items: [['My story', '/about#story'], ['What I believe', '/about#beliefs'], ['Impact & foundation', '/about#impact']],
+      items: [['My story', '/about#story'], ['What I believe', '/about#beliefs'], ['Impact & stories', '/impact']],
     },
     {
       label: 'Shop Books', href: '/books', isNew: anyNew,
@@ -43,7 +43,11 @@ export default function Header({ siteName, bar, books = [] }) {
     },
     {
       label: 'Events', href: '/events',
-      items: [['Purpose Conference', '/events#purpose-conference'], ['Speaking & engagements', '/events#speaking'], ['Invite Oluwatosin to speak', '/events#invite']],
+      items: [['Events & highlights', '/events'], ['Purpose Conference', '/purpose-conference'], ['Invite to speak', '/speaking']],
+    },
+    {
+      label: 'Work with me', href: '/work-with-me',
+      items: [['All ways to work with me', '/work-with-me'], ['Partnerships', '/partnership'], ['Media & press', '/media'], ['Blog', '/blog']],
     },
     { label: 'Contact', href: '/contact' },
   ]
@@ -108,7 +112,7 @@ export default function Header({ siteName, bar, books = [] }) {
         <h3>About</h3>
         <Link href="/about">About Oluwatosin</Link>
         <Link href="/about#story">My story</Link>
-        <Link href="/about#impact">Impact &amp; foundation</Link>
+        <Link href="/impact">Impact &amp; stories</Link>
         <h3>Shop Books</h3>
         {newBooks.map((b) => (
           <Link key={b.slug} href={`/books#${b.slug}`}>{b.title} <NewBadge /></Link>
@@ -119,8 +123,14 @@ export default function Header({ siteName, bar, books = [] }) {
         <Link href="/coaching#parents">Parent counselling</Link>
         <Link href="/coaching#schools">Schools &amp; organisations</Link>
         <h3>Events</h3>
-        <Link href="/events#purpose-conference">Purpose Conference</Link>
-        <Link href="/events#invite">Invite Oluwatosin to speak</Link>
+        <Link href="/events">Events &amp; highlights</Link>
+        <Link href="/purpose-conference">Purpose Conference</Link>
+        <Link href="/speaking">Invite Oluwatosin to speak</Link>
+        <h3>Work with me</h3>
+        <Link href="/work-with-me">All ways to work with me</Link>
+        <Link href="/partnership">Partnerships</Link>
+        <Link href="/media">Media &amp; press</Link>
+        <Link href="/blog">Blog</Link>
         <h3>Get in touch</h3>
         <Link href="/contact">Contact</Link>
         <Link className="pill" href="/coaching#apply">Join mentorship</Link>

@@ -41,6 +41,27 @@ export const book = defineType({
     }),
     line('price', 'Price (optional)', { description: 'For example ₦7,500. Leave empty and buyers ask on WhatsApp.' }),
     defineField({
+      name: 'available',
+      title: 'Available for online checkout',
+      type: 'boolean',
+      initialValue: true,
+      description: 'Turn off to hide the Buy online button (buyers can still order on WhatsApp).',
+    }),
+    line('softCopyPrice', 'Soft copy price (optional)', { description: 'e.g. ₦3,500. Leave blank to use the main price for a hard copy only.' }),
+    line('hardCopyPrice', 'Hard copy price (optional)', { description: 'e.g. ₦7,500. Leave blank to use the main price.' }),
+    defineField({
+      name: 'softCopyUrl',
+      title: 'Soft copy download link',
+      type: 'url',
+      description: 'Sent to buyers after successful payment for a soft copy.',
+    }),
+    defineField({
+      name: 'softCopyFile',
+      title: 'Or upload the soft copy file',
+      type: 'file',
+      description: 'Upload the PDF here instead of pasting a link; the download link is resolved automatically.',
+    }),
+    defineField({
       name: 'tile',
       title: 'Tile colour in the bookshop',
       type: 'string',

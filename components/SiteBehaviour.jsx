@@ -211,7 +211,10 @@ export default function SiteBehaviour() {
     $$('[data-programme]').forEach((a) =>
       on(a, 'click', () => {
         const select = $('select[name="programme"]')
-        if (select) select.value = a.dataset.programme
+        if (!select || select.value === a.dataset.programme) return
+        select.value = a.dataset.programme
+        // Tell the form, so it shows the questions for that choice (components/MentorshipApply.jsx).
+        select.dispatchEvent(new Event('change', { bubbles: true }))
       }),
     )
 

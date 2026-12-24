@@ -7,6 +7,7 @@ import { mailto, whatsappLink } from '@/lib/links'
 import { Btn, Eyebrow, Img, RichText, delay } from '@/components/ui'
 import { Launch } from '@/components/sections'
 import { FormShell, Field, Consent } from '@/components/Forms'
+import { BookCheckout } from '@/components/BookCheckout'
 import '@/styles/books.css'
 
 export const revalidate = 60
@@ -35,8 +36,10 @@ function Product({ book, index, whatsapp }) {
         {book.description && <p className="product-text">{book.description}</p>}
         {book.price && <p className="product-price">{book.price}</p>}
         <div className="actions">
+          {book.available !== false && (
+            <a className="btn btn--sun" href={`/books?book=${encodeURIComponent(book.slug)}#checkout`}>Buy online</a>
+          )}
           {whatsapp && <a className="btn btn--whatsapp" href={order} target="_blank" rel="noopener">Order on WhatsApp</a>}
-          <a className="btn btn--ghost" href="#order">Order form</a>
         </div>
       </div>
     </li>
@@ -101,6 +104,19 @@ export default async function BooksPage() {
         </ul>
       </section>
 
+      <section className="section" id="checkout" aria-labelledby="checkout-title" style={{ paddingTop: 0 }}>
+        <div className="order">
+          <div>
+            <Eyebrow>Online checkout</Eyebrow>
+            <h2 className="h2" id="checkout-title">Buy online</h2>
+            {shop.text && <p className="lede">Pay securely with card or bank transfer. Soft copies are delivered straight to your email after payment.</p>}
+          </div>
+          <div className="order-card">
+            <BookCheckout books={books} whatsapp={settings.whatsapp} />
+          </div>
+        </div>
+      </section>
+
       <section className="section" id="order" aria-labelledby="order-title" style={{ paddingTop: 0 }}>
         <div className="order">
           <div>
@@ -122,7 +138,7 @@ export default async function BooksPage() {
           <div className="order-card">
             {order.formTitle && <h3 className="h3">{order.formTitle}</h3>}
             <FormShell
-              kind="bookOrder"
+              kind="bookOrderRequest"
               submitLabel="Place order"
               contact={contact}
               whatsappOrder={{ number: settings.whatsapp, intro: order.whatsappIntro || 'Hello Oluwatosin, I’d like to place a book order.' }}
