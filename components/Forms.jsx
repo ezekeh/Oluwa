@@ -113,7 +113,14 @@ export function FormShell({
                   {contact.whatsapp && (
                     <>, or message us on <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener">WhatsApp</a></>
                   )}
-                  {contact.email && <> or <a href={mailto(contact.email)}>email</a></>}.
+                  {(contact.email || contact.emailParts) && (
+                    <>
+                      {' '}or{' '}
+                      <a href={mailto(contact.email || (Array.isArray(contact.emailParts) ? contact.emailParts.join('@') : ''))}>
+                        email
+                      </a>
+                    </>
+                  )}.
                 </>
               )}
             </p>

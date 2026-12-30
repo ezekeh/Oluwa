@@ -20,10 +20,15 @@ export default async function BlogPage() {
         <div className="page-hero-card page-hero-card--compact">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=80"
-            alt=""
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fm=webp&fit=crop&w=1440&h=810&q=75"
+            srcSet="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fm=webp&fit=crop&w=768&h=432&q=75 768w, https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fm=webp&fit=crop&w=1200&h=675&q=75 1200w, https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fm=webp&fit=crop&w=1600&h=900&q=75 1600w"
+            sizes="100vw"
+            width={1600}
+            height={900}
+            alt="Notebook and pen representing articles on teen purpose and identity"
             className="page-hero-media"
             fetchPriority="high"
+            decoding="async"
             style={{ objectPosition: '50% 45%' }}
           />
           <div className="page-hero-shade" aria-hidden="true" />

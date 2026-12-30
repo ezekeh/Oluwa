@@ -114,7 +114,7 @@ export default function TestimonialShowcase({
 
         {showShare && (
           <div className="tshow-foot">
-            <Link href="/testimonials" className="tshow-share">
+            <Link href="/testimonials" prefetch={false} className="tshow-share">
               Share your story <ArrowRight />
             </Link>
           </div>

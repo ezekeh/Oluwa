@@ -28,10 +28,15 @@ export default async function ImpactPage() {
         <div className="page-hero-card page-hero-card--compact">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZydW5zcGxhc2gxNjczNS1pbWFnZS1rejJlMDhidy5qcGc.jpg"
-            alt=""
+            src="https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,g_auto,ar_16:9,w_1440,f_auto,q_auto/v1797040160/Gemini_Generated_Image_4_gmbdrl.jpg"
+            srcSet="https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,g_auto,ar_16:9,w_768,f_auto,q_auto/v1797040160/Gemini_Generated_Image_4_gmbdrl.jpg 768w, https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,g_auto,ar_16:9,w_1200,f_auto,q_auto/v1797040160/Gemini_Generated_Image_4_gmbdrl.jpg 1200w, https://res.cloudinary.com/dytz7qmuv/image/upload/c_fill,g_auto,ar_16:9,w_1600,f_auto,q_auto/v1797040160/Gemini_Generated_Image_4_gmbdrl.jpg 1600w"
+            sizes="100vw"
+            width={1600}
+            height={900}
+            alt="Secondary school students at a Pure & Sane Impact Foundation outreach"
             className="page-hero-media"
             fetchPriority="high"
+            decoding="async"
             style={{ objectPosition: '50% 35%' }}
           />
           <div className="page-hero-shade" aria-hidden="true" />

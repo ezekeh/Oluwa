@@ -21,8 +21,8 @@ const IMPACT_CLIPS = {
 }
 
 export default function PureAndSaneImpact({ stats, id = 'impact' }) {
-  const photoUrl = `${CLD_IMG}/f_auto,q_auto,w_960/${EMPOWER_PHOTO}`
-  const photoSet = [540, 800, 1080].map((w) => `${CLD_IMG}/f_auto,q_auto,w_${w}/${EMPOWER_PHOTO} ${w}w`).join(', ')
+  const photoUrl = `${CLD_IMG}/c_fill,g_face:center,ar_4:5,w_640,f_auto,q_auto/${EMPOWER_PHOTO}`
+  const photoSet = [480, 640, 800].map((w) => `${CLD_IMG}/c_fill,g_face:center,ar_4:5,w_${w},f_auto,q_auto/${EMPOWER_PHOTO} ${w}w`).join(', ')
 
   return (
     <section className="section ps-impact" id={id} aria-labelledby={`${id}-title`}>
@@ -70,7 +70,9 @@ export default function PureAndSaneImpact({ stats, id = 'impact' }) {
           <img
             src={photoUrl}
             srcSet={photoSet}
-            sizes="(max-width: 900px) 100vw, 33vw"
+            sizes="(max-width: 900px) 94vw, 31vw"
+            width={640}
+            height={800}
             loading="lazy"
             decoding="async"
             alt="Pure & Sane Impact Foundation presenting empowerment tools at Purpose Conference"

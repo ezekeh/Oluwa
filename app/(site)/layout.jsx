@@ -47,20 +47,27 @@ export default async function SiteLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://cdn.sanity.io" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: s?.siteName || 'Oluwatosin David-Sat',
-          url: process.env.NEXT_PUBLIC_SITE_URL || 'https://tosindavidsat.com.ng',
-          description: s?.description,
-          email: s?.email,
-          jobTitle: 'Youth Development Coach, Mentor, Speaker and Author',
-        }).replace(/</g, '\\u003c') }} />
       </head>
       <body>
+        <Script id="site-init" strategy="beforeInteractive">
+          {JS_FLAG}
+        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: s?.siteName || 'Oluwatosin David-Sat',
+              url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://tosindavidsat.com.ng').replace(/\/$/, ''),
+              image: `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://tosindavidsat.com.ng').replace(/\/$/, '')}/favicon-192x192.png`,
+              description: s?.description,
+              jobTitle: 'Youth Development Coach, Mentor, Speaker and Author',
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <a className="skip" href="#main">Skip to content</a>
         <Header siteName={s?.siteName} bar={bar} books={(books || []).map(({ title, slug, isNew }) => ({ title, slug, isNew }))} />
         <main id="main">{children}</main>

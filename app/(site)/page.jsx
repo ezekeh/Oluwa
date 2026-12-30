@@ -20,8 +20,8 @@ const MEET_PHOTO_BASE = 'https://res.cloudinary.com/dytz7qmuv/image/upload'
 const MEET_PHOTO_ID = 'v1798570553/Gemini_Generated_Image_0138dfb3e628b5cb_ktzpnt.jpg'
 const LIGHT_HERO_ID = 'v1798627418/Gemini_Generated_Image_50482342dc633a38_yimsod.jpg'
 const lightHeroUrl = (transforms) => `${MEET_PHOTO_BASE}/${transforms}/${LIGHT_HERO_ID}`
-const LIGHT_HERO_DESKTOP_SRC = lightHeroUrl('w_1920,f_auto,q_auto')
-const LIGHT_HERO_DESKTOP_SET = [960, 1440, 1920, 2560].map((w) => `${lightHeroUrl(`w_${w},f_auto,q_auto`)} ${w}w`).join(', ')
+const LIGHT_HERO_DESKTOP_SRC = lightHeroUrl('w_1600,f_auto,q_auto')
+const LIGHT_HERO_DESKTOP_SET = [800, 1200, 1600, 1920].map((w) => `${lightHeroUrl(`w_${w},f_auto,q_auto`)} ${w}w`).join(', ')
 const LIGHT_HERO_MOBILE_SRC = lightHeroUrl('c_fill,g_north,ar_4:5,w_900,f_auto,q_auto')
 const LIGHT_HERO_MOBILE_SET = [600, 900, 1200].map((w) => `${lightHeroUrl(`c_fill,g_north,ar_4:5,w_${w},f_auto,q_auto`)} ${w}w`).join(', ')
 const MEET_VIDEO = {
@@ -60,7 +60,7 @@ function Hero({ hero = {}, event = {}, siteTheme = 'dark' }) {
         )
       )}
       <div className="hero-card">
-        {photo && (
+        {photo && siteTheme !== 'light' && (
           <picture className="hero-picture hero-picture--dark">
             <source media="(max-width: 600px)" srcSet={phoneSet || phoneSrc} sizes="100vw" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,26 +71,29 @@ function Hero({ hero = {}, event = {}, siteTheme = 'dark' }) {
               sizes={desktopSet ? desktopSizes : undefined}
               width={width}
               height={height}
-              fetchPriority={siteTheme === 'light' ? 'low' : 'high'}
-              alt={photo.alt || ''}
+              fetchPriority="high"
+              alt={photo.alt || 'Oluwatosin David-Sat, youth development coach and mentor'}
               style={{ '--pos': hotspotPosition(photo, '50% 14%') }}
             />
           </picture>
         )}
-        <picture className="hero-picture hero-picture--light">
-          <source media="(max-width: 900px)" srcSet={LIGHT_HERO_MOBILE_SET} sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="hero-bg hero-bg--light"
-            src={LIGHT_HERO_DESKTOP_SRC}
-            srcSet={LIGHT_HERO_DESKTOP_SET}
-            sizes="100vw"
-            width={1200}
-            height={675}
-            fetchPriority={siteTheme === 'light' ? 'high' : 'auto'}
-            alt={photo?.alt || 'Oluwatosin David-Sat seated in a bright sunlit studio'}
-          />
-        </picture>
+        {siteTheme !== 'dark' && (
+          <picture className="hero-picture hero-picture--light">
+            <source media="(max-width: 900px)" srcSet={LIGHT_HERO_MOBILE_SET} sizes="100vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="hero-bg hero-bg--light"
+              src={LIGHT_HERO_DESKTOP_SRC}
+              srcSet={LIGHT_HERO_DESKTOP_SET}
+              sizes="100vw"
+              width={1200}
+              height={675}
+              fetchPriority={siteTheme === 'light' ? 'high' : 'auto'}
+              loading={siteTheme === 'light' ? 'eager' : 'lazy'}
+              alt="Oluwatosin David-Sat seated in a bright sunlit studio"
+            />
+          </picture>
+        )}
         <div className="hero-shade" aria-hidden="true" />
 
         <div className="hero-copy">
@@ -193,9 +196,9 @@ function WhatIDo({ work = {}, contact }) {
 }
 
 function Meet({ stats }) {
-  const photoSrc = `${MEET_PHOTO_BASE}/f_auto,q_auto,w_1200/${MEET_PHOTO_ID}`
-  const photoSrcSet = [720, 1080, 1440]
-    .map((w) => `${MEET_PHOTO_BASE}/f_auto,q_auto,w_${w}/${MEET_PHOTO_ID} ${w}w`)
+  const photoSrc = `${MEET_PHOTO_BASE}/c_fill,g_face:center,ar_16:10,w_960,f_auto,q_auto/${MEET_PHOTO_ID}`
+  const photoSrcSet = [640, 960, 1280]
+    .map((w) => `${MEET_PHOTO_BASE}/c_fill,g_face:center,ar_16:10,w_${w},f_auto,q_auto/${MEET_PHOTO_ID} ${w}w`)
     .join(', ')
 
   return (
@@ -206,12 +209,12 @@ function Meet({ stats }) {
           <img
             src={photoSrc}
             srcSet={photoSrcSet}
-            sizes="(max-width: 900px) 100vw, 60vw"
-            width={1200}
-            height={675}
+            sizes="(max-width: 900px) 94vw, 52vw"
+            width={960}
+            height={600}
             loading="lazy"
             decoding="async"
-            alt="Oluwatosin David-Sat"
+            alt="Oluwatosin David-Sat, teen coach and youth mentor"
           />
         </figure>
 

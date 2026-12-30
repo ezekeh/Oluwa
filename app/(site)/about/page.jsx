@@ -14,8 +14,10 @@ export const generateMetadata = () => siteMetadata('aboutPage')
 
 const ROMAN = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.']
 const CLD = 'https://res.cloudinary.com/dytz7qmuv/image/upload'
-const cldUrl = (path, width = 1200) => `${CLD}/f_auto,q_auto,w_${width}/${path}`
-const cldSet = (path) => [640, 960, 1280].map((w) => `${cldUrl(path, w)} ${w}w`).join(', ')
+const cldUrl = (path, width = 960, transforms = 'c_fill,g_auto,ar_4:3') =>
+  `${CLD}/${transforms},w_${width},f_auto,q_auto/${path}`
+const cldSet = (path, widths = [640, 960, 1200], transforms = 'c_fill,g_auto,ar_4:3') =>
+  widths.map((w) => `${cldUrl(path, w, transforms)} ${w}w`).join(', ')
 
 const QUOTE_BG_ID = 'v1797040160/Gemini_Generated_Image_4_gmbdrl.jpg'
 const QUOTE_BG_LANDSCAPE = `${CLD}/c_fill,g_auto,w_1800,h_1050,f_auto,q_auto/${QUOTE_BG_ID}`
@@ -111,9 +113,11 @@ function VisualStory() {
             <figure className="story-media reveal">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={cldUrl(row.img, 1200)}
+                src={cldUrl(row.img, 960)}
                 srcSet={cldSet(row.img)}
-                sizes="(max-width: 900px) 100vw, 48vw"
+                sizes="(max-width: 900px) 94vw, 48vw"
+                width={960}
+                height={720}
                 loading="lazy"
                 decoding="async"
                 alt={row.alt}
@@ -144,7 +148,7 @@ function FullscreenQuote() {
       <picture className="about-quote-bg" aria-hidden="true">
         <source media="(max-width: 768px)" srcSet={QUOTE_BG_PORTRAIT} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={QUOTE_BG_LANDSCAPE} alt="" loading="lazy" decoding="async" />
+        <img src={QUOTE_BG_LANDSCAPE} width={1800} height={1050} alt="" loading="lazy" decoding="async" />
       </picture>
       <div className="about-quote-scrim" aria-hidden="true" />
       <figure className="about-quote-inner reveal">
@@ -175,9 +179,11 @@ function TodayGallery() {
     <li className="about-gallery-item" key={key} aria-hidden={hidden || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={cldUrl(photo.id, 900)}
-        srcSet={[480, 720, 960].map((w) => `${cldUrl(photo.id, w)} ${w}w`).join(', ')}
+        src={cldUrl(photo.id, 720, 'c_fill,g_face:center,ar_3:4')}
+        srcSet={cldSet(photo.id, [420, 640, 840], 'c_fill,g_face:center,ar_3:4')}
         sizes="(max-width: 600px) 66vw, 24vw"
+        width={600}
+        height={800}
         loading="lazy"
         decoding="async"
         alt={hidden ? '' : photo.alt}
@@ -236,7 +242,7 @@ export default async function AboutPage() {
             <div className="about-stage-cutout">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/oluwatosin-about-cutout.png"
+                src="/images/oluwatosin-about-cutout.webp"
                 width={745}
                 height={1055}
                 fetchPriority="high"

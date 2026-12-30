@@ -57,7 +57,7 @@ export default function Header({ siteName, bar, books = [] }) {
   return (
     <>
       {showBar && (
-        <Link className="announce" href={bar.href}>
+        <Link className="announce" href={bar.href} prefetch={false}>
           {bar.tag && <span className="announce-tag">{bar.tag}</span>}
           <span className="announce-text">
             {bar.boldText && <b>{bar.boldText}</b>} {bar.text && <span className="announce-long">{bar.text}</span>}
@@ -72,12 +72,12 @@ export default function Header({ siteName, bar, books = [] }) {
       )}
 
       <header className="nav">
-        <Link className="brand" href="/">{siteName}</Link>
+        <Link className="brand" href="/" prefetch={false}>{siteName}</Link>
         <nav className="nav-main" aria-label="Main">
           <ul className="menu">
             {menu.map((m) => (
               <li key={m.href}>
-                <Link className="menu-link" href={m.href} aria-current={current(m.href)}>
+                <Link className="menu-link" href={m.href} prefetch={false} aria-current={current(m.href)}>
                   {m.label} {m.isNew && <NewBadge />}
                   {m.items && <ChevronDown />}
                 </Link>
@@ -85,7 +85,7 @@ export default function Header({ siteName, bar, books = [] }) {
                   <ul className="dropdown">
                     {m.items.map(([label, href, isNew]) => (
                       <li key={href}>
-                        <Link href={href}>{label} {isNew && <NewBadge />}</Link>
+                        <Link href={href} prefetch={false}>{label} {isNew && <NewBadge />}</Link>
                       </li>
                     ))}
                   </ul>
@@ -95,8 +95,8 @@ export default function Header({ siteName, bar, books = [] }) {
           </ul>
         </nav>
         <div className="nav-actions">
-          <Link className="text-link" href="/speaking#invite">Invite me to speak</Link>
-          <Link className="pill nav-cta" href="/coaching#apply">Join mentorship</Link>
+          <Link className="text-link" href="/speaking#invite" prefetch={false}>Invite me to speak</Link>
+          <Link className="pill nav-cta" href="/coaching#apply" prefetch={false}>Join mentorship</Link>
           <button
             className="icon-btn burger"
             type="button"
@@ -112,34 +112,34 @@ export default function Header({ siteName, bar, books = [] }) {
 
       <div className={`mobile-menu${open ? ' is-open' : ''}`} id="mobileMenu" onClick={(e) => e.target.closest('a') && setOpen(false)}>
         <h3>About</h3>
-        <Link href="/about">About Oluwatosin</Link>
-        <Link href="/about#story">My story</Link>
-        <Link href="/about#experience">Experience &amp; expertise</Link>
+        <Link href="/about" prefetch={false}>About Oluwatosin</Link>
+        <Link href="/about#story" prefetch={false}>My story</Link>
+        <Link href="/about#experience" prefetch={false}>Experience &amp; expertise</Link>
         <h3>Books &amp; Resources</h3>
         {newBooks.map((b) => (
-          <Link key={b.slug} href={`/books#${b.slug}`}>{b.title} <NewBadge /></Link>
+          <Link key={b.slug} href={`/books#${b.slug}`} prefetch={false}>{b.title} <NewBadge /></Link>
         ))}
-        <Link href="/books#shop">All books &amp; resources</Link>
+        <Link href="/books#shop" prefetch={false}>All books &amp; resources</Link>
         <h3>Mentorship</h3>
-        <Link href="/coaching#mentorship">365-day teen mentorship</Link>
-        <Link href="/coaching#parents">Parent counselling</Link>
-        <Link href="/coaching#schools">Schools &amp; organisations</Link>
-        <Link href="/work-with-me">All ways to work with me</Link>
+        <Link href="/coaching#mentorship" prefetch={false}>365-day teen mentorship</Link>
+        <Link href="/coaching#parents" prefetch={false}>Parent counselling</Link>
+        <Link href="/coaching#schools" prefetch={false}>Schools &amp; organisations</Link>
+        <Link href="/work-with-me" prefetch={false}>All ways to work with me</Link>
         <h3>Speaking</h3>
-        <Link href="/speaking">Speaker profile &amp; topics</Link>
-        <Link href="/speaking#invite">Book Oluwatosin to speak</Link>
-        <Link href="/purpose-conference">Purpose Conference</Link>
-        <Link href="/events">Events &amp; highlights</Link>
+        <Link href="/speaking" prefetch={false}>Speaker profile &amp; topics</Link>
+        <Link href="/speaking#invite" prefetch={false}>Book Oluwatosin to speak</Link>
+        <Link href="/purpose-conference" prefetch={false}>Purpose Conference</Link>
+        <Link href="/events" prefetch={false}>Events &amp; highlights</Link>
         <h3>Impact</h3>
-        <Link href="/impact">Impact &amp; stories</Link>
-        <Link href="/testimonials">Testimonials</Link>
-        <Link href="/about#impact">Pure &amp; Sane Impact Foundation</Link>
-        <Link href="/partnership">Partnerships</Link>
-        <Link href="/media">Media &amp; press</Link>
-        <Link href="/blog">Blog</Link>
+        <Link href="/impact" prefetch={false}>Impact &amp; stories</Link>
+        <Link href="/testimonials" prefetch={false}>Testimonials</Link>
+        <Link href="/about#impact" prefetch={false}>Pure &amp; Sane Impact Foundation</Link>
+        <Link href="/partnership" prefetch={false}>Partnerships</Link>
+        <Link href="/media" prefetch={false}>Media &amp; press</Link>
+        <Link href="/blog" prefetch={false}>Blog</Link>
         <h3>Get in touch</h3>
-        <Link href="/contact">Contact</Link>
-        <Link className="pill" href="/coaching#apply">Join mentorship</Link>
+        <Link href="/contact" prefetch={false}>Contact</Link>
+        <Link className="pill" href="/coaching#apply" prefetch={false}>Join mentorship</Link>
       </div>
     </>
   )

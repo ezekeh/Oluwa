@@ -109,9 +109,9 @@ export function Launch({ launch, hero = false, author }) {
         <div className="launch-copy">
           <Eyebrow className={reveal} dot="sun">{hero ? launch.shopEyebrow : (launch.eyebrow || 'New release')}</Eyebrow>
           <Title className={`launch-title${reveal}`} id="launch-title" style={hero ? undefined : delay(1)}>
-            {launch.titleTop && <span className="launch-the">{launch.titleTop}</span>}
+            {launch.titleTop && <><span className="launch-the">{launch.titleTop}</span>{' '}</>}
             <span className="launch-main">{launch.titleMain || book.title}</span>
-            {launch.titleItalic && <span className="launch-for serif">{launch.titleItalic}</span>}
+            {launch.titleItalic && <>{' '}<span className="launch-for serif">{launch.titleItalic}</span></>}
           </Title>
           {hero && author && <p className="launch-by">by {author}</p>}
           {launch.subtitle && <p className={`launch-sub${reveal}`} style={hero ? undefined : delay(2)}>{launch.subtitle}</p>}
@@ -157,6 +157,7 @@ export function Launch({ launch, hero = false, author }) {
             ) : (
               <Link
                 href="/books"
+                prefetch={false}
                 className="launch-book launch-book--btn"
                 data-tilt=""
                 aria-label={`Explore ${book.title} on the Books page`}
@@ -164,8 +165,9 @@ export function Launch({ launch, hero = false, author }) {
                 <Img
                   image={book.cover}
                   className="book-img"
-                  widths={[480, 800, 1200]}
-                  sizes="(max-width: 900px) 64vw, 400px"
+                  widths={[320, 480, 720]}
+                  sizes="(max-width: 900px) 60vw, 400px"
+                  alt={book.cover?.alt || `${book.title} book cover`}
                 />
                 <span className="launch-peek">Explore the book →</span>
               </Link>
@@ -210,7 +212,7 @@ export function ShelfBook({ book, index, featured = false }) {
   if (featured) {
     return (
       <li className="reveal shelf-li--featured" style={delay(index)}>
-        <Link className="shelf-item shelf-item--featured" href={`/books#${book.slug}`}>
+        <Link className="shelf-item shelf-item--featured" href={`/books#${book.slug}`} prefetch={false}>
           <span className="shelf-wave-stage">
             <span className="shelf-side shelf-side--left">
               {book.isNew && <span className="new-badge shelf-new shelf-new--inline">New</span>}
@@ -222,8 +224,8 @@ export function ShelfBook({ book, index, featured = false }) {
               <Img
                 image={book.cover}
                 className="book-img"
-                alt=""
-                widths={[480, 800]}
+                alt={book.cover?.alt || `${book.title} book cover`}
+                widths={[240, 400, 600]}
                 sizes="(max-width: 900px) 34vw, 220px"
               />
             </span>
@@ -249,13 +251,13 @@ export function ShelfBook({ book, index, featured = false }) {
 
   return (
     <li className="reveal" style={delay(index, 0.1)}>
-      <Link className="shelf-item shelf-item--row" href={`/books#${book.slug}`}>
+      <Link className="shelf-item shelf-item--row" href={`/books#${book.slug}`} prefetch={false}>
         <span className="shelf-cover">
           <Img
             image={book.cover}
             className="book-img"
-            alt=""
-            widths={[480, 800]}
+            alt={book.cover?.alt || `${book.title} book cover`}
+            widths={[240, 400, 560]}
             sizes="(max-width: 900px) 40vw, 15vw"
           />
           {book.isNew && <span className="new-badge shelf-new">New</span>}

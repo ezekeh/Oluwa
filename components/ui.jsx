@@ -7,10 +7,10 @@ import { previewSrc, posterSrc, fullSrc, focusStyle, zoomStyle } from '@/lib/vid
 import { ArrowRight } from './Icons'
 
 /** A link that uses fast in-site navigation for our own pages, and opens other sites in a new tab. */
-export function SmartLink({ href, children, ...rest }) {
+export function SmartLink({ href, children, prefetch = false, ...rest }) {
   if (!href) return null
   if (href.startsWith('/') && !href.startsWith('//')) {
-    return <Link href={href} {...rest}>{children}</Link>
+    return <Link href={href} prefetch={prefetch} {...rest}>{children}</Link>
   }
   const external = /^https?:/.test(href)
   return (
