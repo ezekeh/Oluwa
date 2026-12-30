@@ -1,5 +1,6 @@
 // The frame around every page: fonts, launch bar, menu, footer and the pop-up video player.
 import { Inter_Tight, Oswald, Fraunces } from 'next/font/google'
+import Script from 'next/script'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import SiteBehaviour from '@/components/SiteBehaviour'
@@ -69,6 +70,15 @@ export default async function SiteLayout({ children }) {
           <video controls playsInline preload="none" />
         </dialog>
         <SiteBehaviour />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-MF5SVTTW"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   )
