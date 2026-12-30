@@ -3,6 +3,7 @@
 // the buyer to Flutterwave; free soft copies skip payment and go straight to download.
 import { useEffect, useState } from 'react'
 import { keepNumber, numberOnly } from '@/lib/numberInput'
+import { priceToNumber } from '@/lib/payments/pricing'
 
 export function BookCheckout({ books = [], whatsapp = '' }) {
   const [bookId, setBookId] = useState(books[0]?._id || '')
@@ -16,10 +17,16 @@ export function BookCheckout({ books = [], whatsapp = '' }) {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get('book')
+    const params = new URLSearchParams(window.location.search)
+    const slug = params.get('book')
+    const requestedFormat = params.get('format')
     if (!slug) return
     const match = books.find((b) => b.slug === slug || b._id === slug)
-    if (match) setBookId(match._id)
+    if (match) {
+      setBookId(match._id)
+      const isFree = priceToNumber(match.price) === 0
+      if (requestedFormat === 'soft' || isFree) setFormat('soft')
+    }
     document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [books])
 
@@ -47,12 +54,24 @@ export function BookCheckout({ books = [], whatsapp = '' }) {
   }
 
   const selected = books.find((b) => b._id === bookId)
+  const selectedIsFree = selected ? priceToNumber(selected.price) === 0 : false
   return (
     <form className="form" onSubmit={submit} noValidate>
       <div className="field field--full">
         <label htmlFor="co-book">Book</label>
-        <select id="co-book" name="book" value={bookId} onChange={(e) => setBookId(e.target.value)} required>
-          {books.map((b) => <option key={b._id} value={b._id}>{b.title}</option>)}
+        <select
+          id="co-book"
+          name="book"
+          value={bookId}
+          onChange={(e) => {
+            const nextId = e.target.value
+            setBookId(nextId)
+            const nextBook = books.find((b) => b._id === nextId)
+            if (nextBook && priceToNumber(nextBook.price) === 0) setFormat('soft')
+          }}
+          required
+        >
+          {books.map((b) => <option key={b._id} value={b._id}>{b.title}{b.price ? ` (${b.price})` : ''}</option>)}
         </select>
       </div>
       <div className="field">
@@ -84,7 +103,13 @@ export function BookCheckout({ books = [], whatsapp = '' }) {
       </div>
       <div className="form-foot">
         <button className="btn btn--sun" type="submit" disabled={busy || !bookId}>
-          {busy ? 'Starting checkout…' : selected?.price ? `Buy online · ${selected.price}` : 'Buy online'}
+          {busy
+            ? (selectedIsFree ? 'Preparing download…' : 'Starting checkout…')
+            : selectedIsFree
+              ? 'Get free copy'
+              : selected?.price
+                ? `Get now · ${selected.price}`
+                : 'Get now'}
         </button>
       </div>
       {error && <p className="form-alert" role="alert">{error}</p>}

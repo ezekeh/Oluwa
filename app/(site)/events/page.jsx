@@ -2,7 +2,8 @@
 import { getContent } from '@/lib/fetch'
 import { EVENTS_QUERY } from '@/lib/queries'
 import { siteMetadata } from '@/lib/metadata'
-import { Btn, Eyebrow, PreviewVideo, RichText, playsVideo, delay } from '@/components/ui'
+import { Btn, Eyebrow, Img, PreviewVideo, RichText, playsVideo, delay } from '@/components/ui'
+import { STAGE_PHOTO } from '@/lib/defaults'
 import { CardText } from '@/components/sections'
 import { Play } from '@/components/Icons'
 import { FormShell, Field, ContactFields, Consent } from '@/components/Forms'
@@ -142,7 +143,8 @@ export default async function EventsPage() {
         </div>
       </section>
 
-      <section className="section" id="speaking" aria-labelledby="speak-title">
+      <section className="section stage-section" id="speaking" aria-labelledby="speak-title">
+        <Img image={settings.stagePhoto?.asset ? settings.stagePhoto : STAGE_PHOTO} alt="" className="stage-bg" widths={[960, 1440, 1920, 2560]} sizes="100vw" />
         <div className="speak">
           {speaking.video?.url && (
             <figure className="reveal" style={{ margin: 0 }}>

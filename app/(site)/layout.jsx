@@ -9,6 +9,7 @@ import { LAYOUT_QUERY } from '@/lib/queries'
 import { hrefOf } from '@/lib/links'
 import { siteMetadata } from '@/lib/metadata'
 import '@/styles/site.css'
+import '@/styles/theme.css'
 
 // Fonts are downloaded at build time and served from the site itself (faster, no Google request).
 const inter = Inter_Tight({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -19,16 +20,31 @@ export const generateMetadata = () => siteMetadata()
 export const viewport = { themeColor: '#000000' }
 
 // Fade-ins need JavaScript; if it hasn't started within 2.5 s, show everything without them.
-const JS_FLAG = "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__site)document.documentElement.classList.remove('js')},2500);"
+// Also resolves data-theme="system" immediately before first paint so there is no flash.
+const JS_FLAG =
+  "document.documentElement.classList.add('js');" +
+  "setTimeout(function(){if(!window.__site)document.documentElement.classList.remove('js')},2500);" +
+  "(function(){var r=document.documentElement,m=r.getAttribute('data-theme');" +
+  "if(m==='system'){var q=window.matchMedia('(prefers-color-scheme: light)');" +
+  "var apply=function(){r.setAttribute('data-resolved-theme',q.matches?'light':'dark')};" +
+  "apply();if(q.addEventListener)q.addEventListener('change',apply);else if(q.addListener)q.addListener(apply);}})();"
 
 export default async function SiteLayout({ children }) {
   const { settings: s = {}, books = [] } = (await getContent(LAYOUT_QUERY)) || {}
   const contact = { email: s?.email, whatsapp: s?.whatsapp }
   const a = s?.announcement || {}
   const bar = { show: a.show, tag: a.tag, boldText: a.boldText, text: a.text, label: a.link?.label, href: hrefOf(a.link, contact) }
+  const theme = ['light', 'dark', 'system'].includes(s?.siteTheme) ? s.siteTheme : 'dark'
+  const resolvedTheme = theme === 'system' ? undefined : theme
 
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme={theme}
+      data-resolved-theme={resolvedTheme}
+      className={`${inter.variable} ${oswald.variable} ${fraunces.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         <link rel="preconnect" href="https://res.cloudinary.com" />

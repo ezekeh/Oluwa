@@ -35,6 +35,7 @@ export default function Footer({ settings: s = {} }) {
               <li><Link href="/purpose-conference">Purpose Conference</Link></li>
               <li><Link href="/events">Events</Link></li>
               <li><Link href="/impact">Impact</Link></li>
+              <li><Link href="/testimonials">Testimonials</Link></li>
               <li><Link href="/partnership">Partnerships</Link></li>
               <li><Link href="/media">Media &amp; press</Link></li>
               <li><Link href="/blog">Blog</Link></li>
@@ -44,10 +45,11 @@ export default function Footer({ settings: s = {} }) {
           <div>
             <h3>Work with me</h3>
             <ul>
-              <li><Link href="/coaching#apply">Join the mentorship</Link></li>
+              <li><Link href="/books">Books &amp; educational products</Link></li>
+              <li><Link href="/coaching#apply">365-day teen mentorship</Link></li>
               <li><Link href="/coaching#parents">Parent counselling</Link></li>
-              <li><Link href="/speaking#invite">Invite me to speak</Link></li>
-              <li><Link href="/about#impact">Partner with the foundation</Link></li>
+              <li><Link href="/speaking#invite">Book a speaking engagement</Link></li>
+              <li><Link href="/work-with-me">All ways to work with me</Link></li>
             </ul>
           </div>
           <div>

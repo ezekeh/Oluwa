@@ -3,11 +3,12 @@
 import { getContent } from '@/lib/fetch'
 import { SPEAKING_QUERY } from '@/lib/queries'
 import { siteMetadata } from '@/lib/metadata'
-import { SPEAKER_PROFILE, SPEAKING_VIDEOS } from '@/lib/defaults'
+import { SPEAKER_PROFILE, SPEAKING_VIDEOS, STAGE_PHOTO } from '@/lib/defaults'
 import { Eyebrow, Btn, Img, PreviewVideo, playsVideo, delay } from '@/components/ui'
 import { CtaBand, CardText } from '@/components/sections'
 import { Play } from '@/components/Icons'
 import { FormShell, Field, ContactFields, Consent } from '@/components/Forms'
+import TestimonialShowcase from '@/components/TestimonialShowcase'
 import '@/styles/events.css'
 
 export const revalidate = 60
@@ -48,15 +49,18 @@ export default async function SpeakingPage() {
   const videos = pickVideos(page, events || {})
   const videoHead = { ...SPEAKING_VIDEOS, ...Object.fromEntries(Object.entries(page.videos || {}).filter(([k, v]) => k !== 'items' && v)) }
   const audiences = events?.audiences?.length ? events.audiences : FALLBACK_AUDIENCES
+  const stage = settings.stagePhoto?.asset ? settings.stagePhoto : STAGE_PHOTO
 
   return (
     <>
       <section className="page-hero" aria-labelledby="speaking-title">
-        <div className="section-head" style={{ display:'block' }}>
+        <div className="page-hero-card">
+          <Img image={stage} alt="" className="page-hero-media" priority widths={[960, 1440, 1920, 2560]} sizes="100vw" />
+          <div className="page-hero-shade" aria-hidden="true" />
           <Eyebrow dot>{hero.eyebrow || 'Speaking'}</Eyebrow>
-          <h1 className="display" id="speaking-title" style={{ marginTop: 12 }}>{hero.title || 'Invite Oluwatosin to speak to your audience'}</h1>
-          <p className="lede" style={{ marginTop: 18, maxWidth: 760 }}>{hero.text || 'High-energy, faith-rooted, practical sessions for schools, churches, conferences and youth organisations — shaped by years as a teacher, counsellor and Vice Principal.'}</p>
-          <div className="actions" style={{ marginTop: 28 }}>
+          <h1 className="display" id="speaking-title">{hero.title || 'Invite Oluwatosin to speak to your audience'}</h1>
+          <p className="lede">{hero.text || 'High-energy, faith-rooted, practical sessions for schools, churches, conferences and youth organisations — shaped by years as a teacher, counsellor and Vice Principal.'}</p>
+          <div className="actions">
             <a className="btn" href="#invite">Invite me to speak</a>
             <a className="btn btn--ghost" href="#topics">Keynote topics</a>
           </div>
@@ -100,7 +104,8 @@ export default async function SpeakingPage() {
       </section>
 
       {videos.length > 0 && (
-        <section className="section" id="videos" aria-labelledby="videos-title">
+        <section className="section stage-section" id="videos" aria-labelledby="videos-title">
+          <Img image={stage} alt="" className="stage-bg" widths={[960, 1440, 1920, 2560]} sizes="100vw" />
           <div className="section-head"><div><Eyebrow>{videoHead.eyebrow}</Eyebrow><h2 className="h2" id="videos-title">{videoHead.title}</h2></div></div>
           <ul className={videos.length === 4 ? 'reels reels--four' : 'reels'}>
             {videos.map((v, i) => (
@@ -134,20 +139,7 @@ export default async function SpeakingPage() {
         </section>
       )}
 
-      {testimonials.length > 0 && (
-        <section className="section section--paper" id="testimonials" aria-labelledby="say-title">
-          <div className="section-head"><div><Eyebrow>What people say</Eyebrow><h2 className="h2" id="say-title">Trusted by schools, parents and young people</h2></div></div>
-          <ul className="quotes">
-            {testimonials.map((t) => (
-              <li key={t._id} className="quote-card">
-                <p className="quote-text">“{String(t.quote || '').replace(/^[“"]|[”"]$/g, '')}”</p>
-                <p className="quote-name">{t.name}</p>
-                {t.role && <p className="quote-role">{t.role}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <TestimonialShowcase testimonials={testimonials} variant="light" eyebrow="Testimonials" id="testimonials" />
 
       <section className="section" id="invite" aria-labelledby="invite-title">
         <div className="form-wrap">

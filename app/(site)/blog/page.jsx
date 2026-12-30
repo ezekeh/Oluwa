@@ -16,11 +16,20 @@ export default async function BlogPage() {
   const [featured, ...rest] = posts
   return (
     <>
-      <section className="page-hero" style={{ paddingBottom: 0 }}>
-        <div className="section-head" style={{ display:'block' }}>
+      <section className="page-hero" aria-labelledby="blog-title">
+        <div className="page-hero-card page-hero-card--compact">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=80"
+            alt=""
+            className="page-hero-media"
+            fetchPriority="high"
+            style={{ objectPosition: '50% 45%' }}
+          />
+          <div className="page-hero-shade" aria-hidden="true" />
           <Eyebrow dot>The Blog</Eyebrow>
-          <h1 className="display" style={{ marginTop: 12 }}>Notes on purpose, identity &amp; raising strong young people</h1>
-          <p className="lede" style={{ marginTop: 18, maxWidth: 760 }}>Practical articles on the teenage years, mentoring, self-esteem, healthy choices and living with purpose.</p>
+          <h1 className="display" id="blog-title">Notes on purpose, identity &amp; raising strong young people</h1>
+          <p className="lede">Practical articles on the teenage years, mentoring, self-esteem, healthy choices and living with purpose.</p>
         </div>
       </section>
 

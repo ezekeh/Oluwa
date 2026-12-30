@@ -67,51 +67,25 @@ export function CardText({ kicker, title, sub, subItalic, line, autoSize = true 
 export const CardShell = ({ href, children, className = 'work-card' }) =>
   href ? <SmartLink className={className} href={href}>{children}</SmartLink> : <div className={className}>{children}</div>
 
-/** Home page only: who the book is for, what readers learn, why parents choose it, and how to get a copy. */
-function LaunchSales({ launch, book }) {
-  const learn = launch.learn?.length ? launch.learn : LAUNCH_EXTRAS.learn
-  const parentsWhy = launch.parentsWhy || LAUNCH_EXTRAS.parentsWhy
+/** Home page compact launch actions: concise teaser that links straight to /books. */
+function LaunchCompact({ launch, book }) {
   const buy = book.slug ? `/books?book=${encodeURIComponent(book.slug)}#checkout` : '/books#checkout'
   return (
-    <>
-      <div className="launch-facts reveal" style={{ '--d': '.26s' }}>
-        {launch.chips?.length > 0 && (
-          <div>
-            <h3>{LAUNCH_EXTRAS.forLabel}</h3>
-            <ul className="launch-chips" aria-label="Who it’s for">
-              {launch.chips.map((c) => <li key={c}>{c}</li>)}
-            </ul>
-          </div>
-        )}
-        <div>
-          <h3>{LAUNCH_EXTRAS.learnLabel}</h3>
-          <ul className="launch-learn">
-            {learn.map((l) => <li key={l}>{l}</li>)}
-          </ul>
-        </div>
-        <div>
-          <h3>{LAUNCH_EXTRAS.parentsLabel}</h3>
-          <p>{parentsWhy}</p>
-        </div>
-      </div>
-      <div className="actions reveal" style={{ '--d': '.32s' }}>
-        <SmartLink className="btn btn--sun" href={buy}>
-          {LAUNCH_EXTRAS.buyLabel}
-          <ArrowRight />
-        </SmartLink>
-        <SmartLink className="btn btn--ghost" href="/books#order">{launch.orderLabel || 'Order your copy'}</SmartLink>
-        <SmartLink className="link-arrow launch-inside" href="/books#inside">
-          {launch.insideLabel || 'Inside the book'}
-          <ArrowRight />
-        </SmartLink>
-      </div>
-    </>
+    <div className="actions reveal" style={{ '--d': '.2s' }}>
+      <SmartLink className="btn btn--sun" href={buy}>
+        {LAUNCH_EXTRAS.buyLabel}
+        <ArrowRight />
+      </SmartLink>
+      <SmartLink className="btn btn--ghost" href="/books#inside">
+        {launch.insideLabel || 'Explore the book'}
+      </SmartLink>
+    </div>
   )
 }
 
 /**
- * The new-book launch: a section on the home page, or the top of the bookshop (hero).
- * All words come from "Book launch" in the editor; the cover comes from the chosen book.
+ * The new-book launch: a concise clickable teaser on the home page redirecting to /books,
+ * or the full hero at the top of the bookshop.
  */
 export function Launch({ launch, hero = false, author }) {
   const book = launch?.book
@@ -124,7 +98,7 @@ export function Launch({ launch, hero = false, author }) {
 
   return (
     <section className={`launch${hero ? ' launch--hero' : ''}`} id={hero ? undefined : 'new-book'} aria-labelledby="launch-title">
-      <div className="launch-card panel" data-tilt-area="">
+      <div className={`launch-card panel${hero ? '' : ' launch-card--compact'}`} data-tilt-area="">
         <div className="launch-sky" aria-hidden="true" />
         {hero && (
           <svg className="hills" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
@@ -133,7 +107,7 @@ export function Launch({ launch, hero = false, author }) {
           </svg>
         )}
         <div className="launch-copy">
-          <Eyebrow className={reveal} dot="sun">{hero ? launch.shopEyebrow : launch.eyebrow}</Eyebrow>
+          <Eyebrow className={reveal} dot="sun">{hero ? launch.shopEyebrow : (launch.eyebrow || 'New release')}</Eyebrow>
           <Title className={`launch-title${reveal}`} id="launch-title" style={hero ? undefined : delay(1)}>
             {launch.titleTop && <span className="launch-the">{launch.titleTop}</span>}
             <span className="launch-main">{launch.titleMain || book.title}</span>
@@ -141,15 +115,21 @@ export function Launch({ launch, hero = false, author }) {
           </Title>
           {hero && author && <p className="launch-by">by {author}</p>}
           {launch.subtitle && <p className={`launch-sub${reveal}`} style={hero ? undefined : delay(2)}>{launch.subtitle}</p>}
-          {launch.text && <p className={`launch-text${reveal}`} style={hero ? undefined : { '--d': '.2s' }}>{launch.text}</p>}
+          {hero && launch.text && <p className="launch-text">{launch.text}</p>}
           {hero ? (
             <>
               <div className="actions">
-                <SmartLink className="btn btn--sun" href={onPage('order')}>
-                  {launch.orderLabel || 'Order your copy'}
+                <SmartLink className="btn btn--sun" href={onPage('checkout')}>
+                  {LAUNCH_EXTRAS.buyLabel}
                   <ArrowRight />
                 </SmartLink>
-                <SmartLink className="btn btn--ghost" href={onPage('inside')}>{launch.insideLabel || 'Inside the book'}</SmartLink>
+                <SmartLink className="btn btn--ghost" href={onPage('order')}>
+                  {launch.orderLabel || 'Request a copy'}
+                </SmartLink>
+                <SmartLink className="link-arrow launch-inside" href={onPage('inside')}>
+                  {launch.insideLabel || 'Inside the book'}
+                  <ArrowRight />
+                </SmartLink>
               </div>
               {launch.chips?.length > 0 && (
                 <ul className="launch-chips" aria-label="Who it’s for">
@@ -158,21 +138,38 @@ export function Launch({ launch, hero = false, author }) {
               )}
             </>
           ) : (
-            <LaunchSales launch={launch} book={book} />
+            <LaunchCompact launch={launch} book={book} />
           )}
         </div>
         <div className="launch-art">
           <div className="launch-sun" aria-hidden="true" />
           <div className="launch-float">
-            <div className="launch-book" data-tilt="">
-              <Img
-                image={book.cover}
-                className="book-img"
-                widths={[480, 800, 1200]}
-                sizes={hero ? '(max-width: 900px) 64vw, 520px' : '(max-width: 900px) 64vw, 430px'}
-                priority={hero}
-              />
-            </div>
+            {hero ? (
+              <div className="launch-book" data-tilt="">
+                <Img
+                  image={book.cover}
+                  className="book-img"
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 900px) 64vw, 520px"
+                  priority
+                />
+              </div>
+            ) : (
+              <Link
+                href="/books"
+                className="launch-book launch-book--btn"
+                data-tilt=""
+                aria-label={`Explore ${book.title} on the Books page`}
+              >
+                <Img
+                  image={book.cover}
+                  className="book-img"
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 900px) 64vw, 400px"
+                />
+                <span className="launch-peek">Explore the book →</span>
+              </Link>
+            )}
             <div className="launch-seal" aria-hidden="true">
               <svg viewBox="0 0 200 200">
                 <defs><path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
@@ -201,18 +198,80 @@ export function Launch({ launch, hero = false, author }) {
   )
 }
 
-/** A book on the home page shelf. */
-export function ShelfBook({ book, index }) {
+/** A book on the home page light ecommerce shelf (with sculpted wave stage on the featured book). */
+export function ShelfBook({ book, index, featured = false }) {
+  const isFree = /^free$/i.test(String(book.price || '').trim())
+  const price =
+    book.price ||
+    (Number(book.hardCopyPrice || book.softCopyPrice || 0) > 0
+      ? `₦${Number(book.hardCopyPrice || book.softCopyPrice).toLocaleString('en-NG')}`
+      : null)
+
+  if (featured) {
+    return (
+      <li className="reveal shelf-li--featured" style={delay(index)}>
+        <Link className="shelf-item shelf-item--featured" href={`/books#${book.slug}`}>
+          <span className="shelf-wave-stage">
+            <span className="shelf-side shelf-side--left">
+              {book.isNew && <span className="new-badge shelf-new shelf-new--inline">New</span>}
+              {book.audience && <span className="shelf-for">{book.audience}</span>}
+              <span className="shelf-stage-title">{book.title}</span>
+              {price && <span className="shelf-price">{price}</span>}
+            </span>
+            <span className="shelf-stage-book">
+              <Img
+                image={book.cover}
+                className="book-img"
+                alt=""
+                widths={[480, 800]}
+                sizes="(max-width: 900px) 34vw, 220px"
+              />
+            </span>
+            <span className="shelf-side shelf-side--right">
+              <span className="shelf-about-kicker">About book</span>
+              <span className="shelf-about-text">
+                {book.subtitle || 'A practical guide to identity, self-worth & purpose.'}
+              </span>
+            </span>
+            <svg className="shelf-wave" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,48 C115,8 205,86 320,44 C430,8 515,74 600,30 L600,130 L0,130 Z" fill="rgba(106,43,176,.18)" />
+              <path d="M0,64 C130,22 220,98 335,54 C445,14 525,84 600,46 L600,130 L0,130 Z" fill="#ffffff" />
+            </svg>
+          </span>
+          <span className="shelf-meta shelf-meta--featured">
+            {book.description && <span className="shelf-sub">{book.description}</span>}
+            <span className="shelf-cta">{isFree ? 'Get free copy' : 'Get now'} <ArrowRight /></span>
+          </span>
+        </Link>
+      </li>
+    )
+  }
+
   return (
-    <li className="reveal" style={delay(index)}>
-      <Link className="shelf-item" href={`/books#${book.slug}`}>
+    <li className="reveal" style={delay(index, 0.1)}>
+      <Link className="shelf-item shelf-item--row" href={`/books#${book.slug}`}>
         <span className="shelf-cover">
-          <Img image={book.cover} className="book-img" alt="" widths={[480, 800]} sizes="(max-width: 900px) 60vw, 22vw" />
+          <Img
+            image={book.cover}
+            className="book-img"
+            alt=""
+            widths={[480, 800]}
+            sizes="(max-width: 900px) 40vw, 15vw"
+          />
           {book.isNew && <span className="new-badge shelf-new">New</span>}
+          {isFree && !book.isNew && <span className="new-badge shelf-new" style={{ background: 'var(--plum-800)' }}>Free</span>}
+          <svg className="shelf-mini-wave" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,18 C75,0 135,36 215,14 C255,4 280,14 300,20 L300,44 L0,44 Z" fill="rgba(106,43,176,.14)" />
+            <path d="M0,26 C80,8 145,42 225,20 C262,10 284,18 300,24 L300,44 L0,44 Z" fill="#ffffff" />
+          </svg>
         </span>
-        {book.audience && <span className="shelf-for">{book.audience}</span>}
-        <span className="shelf-title">{book.title}</span>
-        {book.subtitle && <span className="shelf-sub">{book.subtitle}</span>}
+        <span className="shelf-meta">
+          {book.audience && <span className="shelf-for">{book.audience}</span>}
+          <span className="shelf-title">{book.title}</span>
+          {book.subtitle && <span className="shelf-sub shelf-sub--hide-sm">{book.subtitle}</span>}
+          {price && <span className="shelf-price" style={isFree ? { color: 'var(--plum-600)' } : undefined}>{price}</span>}
+          <span className="shelf-cta">{isFree ? 'Get free copy' : 'Get now'} <ArrowRight /></span>
+        </span>
       </Link>
     </li>
   )

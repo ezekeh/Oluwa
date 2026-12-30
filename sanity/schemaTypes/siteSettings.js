@@ -8,13 +8,32 @@ export const siteSettings = defineType({
   type: 'document',
   icon: CogIcon,
   groups: [
-    { name: 'bar', title: 'Launch bar', default: true },
+    { name: 'appearance', title: 'Appearance', default: true },
+    { name: 'bar', title: 'Launch bar' },
     { name: 'contact', title: 'Contact & social' },
     { name: 'numbers', title: 'Impact numbers' },
     { name: 'footer', title: 'Footer' },
     { name: 'google', title: 'Google & sharing' },
+    { name: 'photos', title: 'Stage photo' },
   ],
   fields: [
+    defineField({
+      name: 'siteTheme',
+      title: 'Site theme',
+      type: 'string',
+      group: 'appearance',
+      initialValue: 'dark',
+      description: 'Switch the whole website between Dark, Light (white), or System (automatically matches each visitor’s phone or computer). Click Publish to apply.',
+      options: {
+        list: [
+          { title: 'Dark', value: 'dark' },
+          { title: 'Light (White)', value: 'light' },
+          { title: 'System (Auto)', value: 'system' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+    }),
     section(
       'announcement',
       'Launch bar (the thin strip at the very top of every page)',
@@ -77,6 +96,11 @@ export const siteSettings = defineType({
     line('tagline', 'What she does (after the name in Google)', { group: 'google', max: 70 }),
     para('description', 'Description for Google', { group: 'google', max: 160 }),
     photo('shareImage', 'Picture shown when the site is shared on WhatsApp or social media', { group: 'google' }),
+    photo('stagePhoto', 'Stage photo', {
+      group: 'photos',
+      description:
+        'The empty stage shown wherever the site talks about the stage: the top of the Speaking page, the "on stage" videos, and the Speaking section of the Events page. After uploading, click the crop icon and drag the circle onto the podium.',
+    }),
   ],
   preview: { prepare: () => ({ title: 'Site settings' }) },
 })

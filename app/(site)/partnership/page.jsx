@@ -24,10 +24,20 @@ export default async function PartnershipPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="partner-title">
-        <div className="section-head" style={{ display:'block' }}>
+        <div className="page-hero-card page-hero-card--compact">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1651372381086-9861c9c81db5?auto=format&fit=crop&w=1800&q=80"
+            alt=""
+            className="page-hero-media"
+            fetchPriority="high"
+            style={{ objectPosition: '50% 50%' }}
+          />
+          <div className="page-hero-shade" aria-hidden="true" />
           <Eyebrow dot>{hero.eyebrow || 'Partnerships'}</Eyebrow>
-          <h1 className="display" id="partner-title" style={{ marginTop: 12 }}>{hero.title || 'Partner with the work. Change a young person’s story.'}</h1>
-          <p className="lede" style={{ marginTop: 18, maxWidth: 760 }}>{hero.text || 'This work grows through people and organisations who believe young people deserve clarity, confidence and purpose. There is a place for you in it.'}</p>
+          <h1 className="display" id="partner-title">{hero.title || 'Partner with the work. Change a young person’s story.'}</h1>
+          <p className="lede">{hero.text || 'This work grows through people and organisations who believe young people deserve clarity, confidence and purpose. There is a place for you in it.'}</p>
+          <div className="actions"><a className="btn" href="#enquire">Partner with us</a><a className="btn btn--ghost" href="#ways-title">Ways to partner</a></div>
         </div>
       </section>
 

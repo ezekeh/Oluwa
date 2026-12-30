@@ -8,6 +8,7 @@ import { MicrophoneIcon } from '@sanity/icons/Microphone'
 import { EnvelopeIcon } from '@sanity/icons/Envelope'
 import { BasketIcon } from '@sanity/icons/Basket'
 import { BellIcon } from '@sanity/icons/Bell'
+import { CommentIcon } from '@sanity/icons/Comment'
 import { FORMS, FORM_TYPES, formatWhatsApp } from '../../lib/forms'
 import { WhatsAppReply, EmailReply } from '../components/ReplyLinks'
 
@@ -18,6 +19,7 @@ export const SUBMISSION_ICONS = {
   contactMessage: EnvelopeIcon,
   bookOrderRequest: BasketIcon,
   newsletterSignup: BellIcon,
+  testimonialSubmission: CommentIcon,
 }
 
 const sentOn = (iso) =>

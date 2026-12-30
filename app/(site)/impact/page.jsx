@@ -4,6 +4,7 @@ import { siteMetadata } from '@/lib/metadata'
 import { Eyebrow, delay } from '@/components/ui'
 import { Stats, CtaBand } from '@/components/sections'
 import { FormShell, Field, ContactFields, Consent } from '@/components/Forms'
+import TestimonialShowcase from '@/components/TestimonialShowcase'
 import '@/styles/contact.css'
 import '@/styles/events.css' // .expect cards and the .form-wrap layout used below
 
@@ -24,12 +25,21 @@ export default async function ImpactPage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="impact-title">
-        <div className="section-head" style={{ display:'block' }}>
+        <div className="page-hero-card page-hero-card--compact">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZydW5zcGxhc2gxNjczNS1pbWFnZS1rejJlMDhidy5qcGc.jpg"
+            alt=""
+            className="page-hero-media"
+            fetchPriority="high"
+            style={{ objectPosition: '50% 35%' }}
+          />
+          <div className="page-hero-shade" aria-hidden="true" />
           <Eyebrow dot>{hero.eyebrow || 'Impact'}</Eyebrow>
-          <h1 className="display" id="impact-title" style={{ marginTop: 12 }}>{hero.title || 'A growing movement for purposeful young people'}</h1>
-          <p className="lede" style={{ marginTop: 18, maxWidth: 760 }}>{hero.text || 'Every number is a young person who heard, maybe for the first time, that their life carries an assignment worth discovering.'}</p>
+          <h1 className="display" id="impact-title">{hero.title || 'A growing movement for purposeful young people'}</h1>
+          <p className="lede">{hero.text || 'Every number is a young person who heard, maybe for the first time, that their life carries an assignment worth discovering.'}</p>
         </div>
-        <Stats stats={settings.stats} className="meet-stats" style={{ marginTop: 32, maxWidth: 900 }} />
+        <Stats stats={settings.stats} className="meet-stats" style={{ marginTop: 24, maxWidth: 960 }} />
       </section>
 
       <section className="section section--paper" aria-labelledby="init-title">
@@ -46,14 +56,7 @@ export default async function ImpactPage() {
         </ul>
       </section>
 
-      {testimonials.length > 0 && (
-        <section className="section" aria-labelledby="stories-title">
-          <div className="section-head"><div><Eyebrow>Stories</Eyebrow><h2 className="h2" id="stories-title">The difference, in their words</h2></div></div>
-          <ul style={{ listStyle:'none', display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap:'var(--gutter)' }}>
-            {testimonials.map((t) => <li key={t._id} className="panel" style={{ padding:28 }}><p style={{ fontSize:18, lineHeight:1.7 }}>“{t.quote}”</p><p style={{ marginTop:18, fontWeight:700 }}>{t.name}</p>{t.role && <p style={{ color:'var(--muted)', fontSize:14 }}>{t.role}</p>}</li>)}
-          </ul>
-        </section>
-      )}
+      <TestimonialShowcase testimonials={testimonials} variant="dark" eyebrow="Testimonials" id="stories" />
 
       <section className="section section--paper" id="share" aria-labelledby="share-title">
         <div className="form-wrap">

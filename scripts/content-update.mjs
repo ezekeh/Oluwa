@@ -6,9 +6,11 @@
 // Uses SANITY_WRITE_TOKEN from .env.local. Each field is only changed if it still holds the
 // old text (or is still empty), so anything edited in the Studio since is left alone.
 // Unpublished drafts of the same pages get the same changes, so publishing one later can't undo them.
+// New photos are uploaded first; nothing is changed if an upload doesn't come back as expected.
 import fs from 'node:fs'
 import path from 'node:path'
-import { CHANGES, CREATE, check, getAt } from '../lib/contentUpdate.js'
+import crypto from 'node:crypto'
+import { CHANGES, CREATE, UPLOADS, check, getAt } from '../lib/contentUpdate.js'
 
 const APPLY = process.argv.includes('--apply')
 
@@ -30,6 +32,19 @@ const client = createClient({
   perspective: 'raw',
 })
 
+// Sanity names an uploaded image after the SHA-1 of its file ("image-<sha1>-<width>x<height>-jpg"),
+// so the name each new photo will get is known before uploading. Use it in the changes.
+const uploads = Object.entries(UPLOADS).map(([local, file]) => {
+  const buf = fs.readFileSync(path.join(process.cwd(), file))
+  const [, , size, ext] = local.split('-')
+  return { local, file, buf, ref: `image-${crypto.createHash('sha1').update(buf).digest('hex')}-${size}-${ext}` }
+})
+const toSanityRef = (v) =>
+  Array.isArray(v) ? v.map(toSanityRef)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === '_ref' ? uploads.find((u) => u.local === x)?.ref ?? x : toSanityRef(x)]))
+  : v
+for (const c of CHANGES) c.value = toSanityRef(c.value)
+
 const ids = [...new Set([...CHANGES.map((c) => c.id), ...CREATE.map((d) => d._id)])]
 const fetchDocs = async () => {
   const docs = await client.fetch('*[_id in $all]', { all: [...ids, ...ids.map((id) => `drafts.${id}`)] })
@@ -48,7 +63,8 @@ for (const c of CHANGES) {
 }
 const creates = CREATE.map((d) => ({ doc: d, action: docs.has(d._id) ? 'done' : 'apply' }))
 
-const show = (v) => (typeof v === 'string' ? `"${v.length > 70 ? v.slice(0, 67) + '…' : v}"` : Array.isArray(v) ? `[${v.length} items]` : v && typeof v === 'object' ? (v.label ? `"${v.label}" → ${v.to}` : '{ new section }') : String(v))
+const photoName = (v) => uploads.find((u) => u.ref === v.asset._ref)?.file ?? `current photo, ${v.asset._ref.split('-')[2]}`
+const show = (v) => (v?.asset?._ref ? `[${photoName(v)}]` : typeof v === 'string' ? `"${v.length > 70 ? v.slice(0, 67) + '…' : v}"` : Array.isArray(v) ? `[${v.length} items]` : v && typeof v === 'object' ? (v.label ? `"${v.label}" → ${v.to}` : '{ new section }') : String(v))
 console.log(`Project ${projectId}, dataset "${client.config().dataset}"\n`)
 for (const p of plan) {
   const mark = p.action === 'apply' ? '✎' : p.action === 'done' ? '✓' : '–'
@@ -81,6 +97,16 @@ const backupFile = path.join(backupDir, `${new Date().toISOString().replace(/[:.
 const touched = [...new Set(todo.map((p) => p.target))].map((id) => docs.get(id))
 fs.writeFileSync(backupFile, JSON.stringify(touched, null, 2))
 console.log(`\nBackup saved: ${path.relative(process.cwd(), backupFile)}`)
+
+// Upload the new photos the changes use. An upload of the same file again is harmless.
+for (const u of uploads.filter((u) => todo.some((p) => JSON.stringify(p.value).includes(u.ref)))) {
+  const asset = await client.assets.upload('image', u.buf, { filename: path.basename(u.file) })
+  if (asset._id !== u.ref) {
+    console.error(`\n${u.file} was uploaded as ${asset._id}, not ${u.ref} as expected. No page was changed.`)
+    process.exit(1)
+  }
+  console.log(`Uploaded ${u.file}`)
+}
 
 // One transaction: every page is patched only if nobody saved it in the meantime.
 const tx = client.transaction()

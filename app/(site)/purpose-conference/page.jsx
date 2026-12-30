@@ -4,6 +4,7 @@ import { siteMetadata } from '@/lib/metadata'
 import { Eyebrow, Img, Btn, delay } from '@/components/ui'
 import { CtaBand } from '@/components/sections'
 import { FormShell, Field, ContactFields, Consent } from '@/components/Forms'
+import TestimonialShowcase from '@/components/TestimonialShowcase'
 import '@/styles/events.css'
 import '@/styles/coaching.css' // .split and .media-tile used by the latest-edition section
 
@@ -17,11 +18,20 @@ export default async function PurposeConferencePage() {
   return (
     <>
       <section className="page-hero" aria-labelledby="conf-title">
-        <div className="section-head" style={{ display:'block' }}>
+        <div className="page-hero-card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1800&q=80"
+            alt=""
+            className="page-hero-media"
+            fetchPriority="high"
+            style={{ objectPosition: '50% 45%' }}
+          />
+          <div className="page-hero-shade" aria-hidden="true" />
           <Eyebrow dot>{hero.eyebrow || 'The annual gathering'}</Eyebrow>
-          <h1 className="display" id="conf-title" style={{ marginTop: 12 }}>{hero.title || 'Purpose Conference'}</h1>
-          <p className="lede" style={{ marginTop: 18, maxWidth: 760 }}>{hero.text || 'An annual youth purpose-development conference helping young people gain clarity about identity, purpose and their future.'}</p>
-          <div className="actions" style={{ marginTop: 28 }}><a className="btn" href="#register">Register interest</a><a className="btn btn--ghost" href="/partnership#conference">Partner / sponsor</a></div>
+          <h1 className="display" id="conf-title">{hero.title || 'Purpose Conference'}</h1>
+          <p className="lede">{hero.text || 'An annual youth purpose-development conference helping young people gain clarity about identity, purpose and their future.'}</p>
+          <div className="actions"><a className="btn" href="#register">Register interest</a><a className="btn btn--ghost" href="/partnership#conference">Partner / sponsor</a></div>
         </div>
       </section>
 
@@ -48,14 +58,7 @@ export default async function PurposeConferencePage() {
         </div>
       </section>
 
-      {testimonials.length > 0 && (
-        <section className="section section--paper" aria-labelledby="voices-title">
-          <div className="section-head"><div><Eyebrow>Voices from the room</Eyebrow><h2 className="h2" id="voices-title">Real change. Real stories.</h2></div></div>
-          <ul style={{ listStyle:'none', display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(280px,100%),1fr))', gap:'var(--gutter)' }}>
-            {testimonials.map((t, i) => <li key={t._id} className="panel reveal" style={{ padding:28, ...delay(i) }}><p style={{ fontSize:18, lineHeight:1.7 }}>“{t.quote}”</p><p style={{ marginTop:18, fontWeight:700 }}>{t.name}</p>{t.role && <p style={{ color:'var(--muted)', fontSize:14 }}>{t.role}</p>}</li>)}
-          </ul>
-        </section>
-      )}
+      <TestimonialShowcase testimonials={testimonials} variant="light" eyebrow="Voices from the room" id="testimonials" />
 
       <section className="section" id="register" aria-labelledby="reg-title">
         <div className="form-wrap">

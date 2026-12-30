@@ -31,7 +31,8 @@ const img = (id, w, h, ext, alt, spot) => ({
 const IMG = {
   hero: (alt) => img('hero', 2560, 1440, 'jpg', alt, [0.5, 0.14]),
   heroPortrait: (alt) => img('hero_portrait', 1193, 1530, 'jpg', alt, [0.5, 0.12]),
-  meet: (alt) => img('meet', 720, 900, 'jpg', alt, [0.5, 0.5]),
+  meet: (alt) => img('podium', 1728, 2304, 'jpg', alt, [0.55, 0.38]),
+  stage: (alt) => img('stage', 2560, 1440, 'jpg', alt, [0.6, 0.45]),
   story: (alt) => img('story', 1080, 720, 'jpg', alt, [0.5, 0.15]),
   mentorship: (alt) => img('mentorship', 1530, 2720, 'jpg', alt, [0.45, 0.55]),
   foundation: (alt) => img('foundation', 1530, 2720, 'jpg', alt, [0.6, 0.5]),
@@ -74,11 +75,13 @@ export const documents = [
   {
     _id: 'siteSettings',
     _type: 'siteSettings',
+    siteTheme: 'dark',
     siteName: 'Oluwatosin David-Sat',
     tagline: 'Teen & Youth Development Coach, Mentor, Speaker, Author',
     description:
       'Teen & youth development, mentorship, purpose and social impact. Helping teenagers discover who they are, why they matter and where they are going.',
     shareImage: IMG.hero('Oluwatosin David-Sat'),
+    stagePhoto: IMG.stage('An empty stage with purple curtains, spotlights and a podium with a microphone'),
     announcement: {
       show: true,
       tag: 'New book',
@@ -99,10 +102,10 @@ export const documents = [
       linkedin: 'https://linkedin.com/in/tosindavidsat',
     },
     stats: keyed([
-      { number: '5,000+', label: 'Students reached in the last 18 months' },
+      { number: '5,000+', label: 'Students reached across schools & events (2023–2026)' },
       { number: '27', label: 'Secondary schools visited across Nigeria' },
-      { number: '200+', label: 'Young people at Purpose Conference 2025' },
-      { number: '365', label: 'Days of mentorship for every enrolled teen' },
+      { number: '200+', label: 'Young people gathered at Purpose Conference' },
+      { number: '365', label: 'Days in the structured annual teen mentorship programme' },
     ]),
     newsletter: {
       eyebrow: 'Monthly letter',
@@ -808,7 +811,7 @@ export const documents = [
     _id: 'conference-edition-2026', _type: 'conferenceEdition',
     name: 'Purpose Conference 2.0', year: '2026', theme: 'Identity, purpose and a generation that knows why they matter',
     description: 'A gathering of young people for talks, honest conversations and moments of breakthrough.',
-    impactStats: keyed([{ value: '200+', label: 'Young people gathered' }, { value: '25+', label: 'Schools represented' }]),
+    impactStats: keyed([{ value: '200+', label: 'Young people gathered' }, { value: '27', label: 'Secondary schools represented' }]),
     featured: true,
   },
   {
